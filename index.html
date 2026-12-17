@@ -665,13 +665,13 @@ História em quadrinhos • Nova Aurora • Projeto ARACNE
 <h2>INFORMA<span>ÇÕES</span></h2>
 <p class="lead">Quem desenvolveu <b>Spider Girls</b>, onde ouvir a música oficial e o que vem por aí no universo da Amanda Falcone.</p>
 
-<!-- BANNER YOUTUBE: quando o vídeo estiver pronto, trocar o href="#" abaixo pelo link do vídeo e tirar o onclick -->
-<a class="ytBanner" href="#" onclick="return false" aria-label="Spider Girls no YouTube — vídeo em breve">
+<!-- BANNER YOUTUBE -->
+<a class="ytBanner" href="https://youtu.be/w4CSzH4wbMI?is=uucjhOKeibhsnGGB" target="_blank" rel="noopener noreferrer" aria-label="Assistir Spider Girls no YouTube">
 <img src="__SG0__" alt="Banner oficial de Spider Girls: Amanda Falcone de capuz preto e vermelho sobre Nova Aurora sob a lua vermelha, com o logo KRAZION" loading="lazy">
 <span class="ytShade">
 <span class="ytPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg></span>
 <span class="ytTitle">SPIDER GIRLS NO <span>YOUTUBE</span></span>
-<span class="badgeSoon">Vídeo em breve — toque aqui quando sair</span>
+<span class="badgeSoon">Toque para assistir no YouTube</span>
 </span>
 </a>
 
@@ -755,6 +755,7 @@ document.querySelectorAll('[src^="__SG"]').forEach(function(el){var m=el.getAttr
 document.querySelectorAll('[style*="__SG"]').forEach(function(el){el.setAttribute('style',el.getAttribute('style').replace(/__SG(\d+)__/g,function(_,n){return A[n]||_;}));});
 })();
 </script>
+
 <script>
 var bar=document.getElementById('progress');
 addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
