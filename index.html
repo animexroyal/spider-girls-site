@@ -141,7 +141,7 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:76px;height:4px;bor
 .next{display:flex;gap:12px;margin-top:36px}
 .next button{flex:1;cursor:pointer;font:inherit;text-align:center;background:var(--panel2);border:1px solid var(--line);color:#fff;font-weight:800;padding:16px 10px;border-radius:999px;min-height:52px;transition:border-color .18s,background .18s}
 .next button:hover{border-color:var(--red);background:rgba(196,0,29,.2)}
-.hpage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#fff;border:2px solid rgba(255,255,255,.85);border-radius:10px;overflow:hidden;box-shadow:0 24px 54px rgba(0,0,0,.6);aspect-ratio:2/3;margin:0}
+.hpage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#fff;border:2px solid rgba(255,255,255,.85);border-radius:10px;overflow:hidden;box-shadow:0 24px 54px rgba(0,0,0,.6);aspect-ratio:2/3;margin:0;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .hpanel{position:relative;background-size:330% 330%;background-repeat:no-repeat;overflow:hidden;background-color:#160812}
 .q1{background-position:14% 14%}.q2{background-position:86% 14%}.q3{background-position:14% 86%}.q4{background-position:86% 86%}
 .qc{background-position:50% 50%}.qt{background-position:50% 9%}.qb{background-position:50% 91%}
@@ -214,11 +214,22 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:76px;height:4px;bor
 .credits .brand{font-family:Bangers;font-size:40px;color:var(--red);letter-spacing:.08em;line-height:1.1;padding:0;cursor:default}
 
 /* ---------- lightbox ---------- */
-#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:100;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#lightbox{position:fixed;inset:0;background:#000;z-index:100;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
 #lightbox.open{display:block}
 #lightbox img{display:block;margin:0 auto;width:100%;max-width:900px;cursor:zoom-in}
 #lightbox.zoom img{width:190%;max-width:none;cursor:zoom-out}
-#closeLb{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font-size:22px;font-weight:800;z-index:101;cursor:pointer}
+#lbPage{width:100%;max-width:900px;margin:0 auto;cursor:zoom-in}
+#lbPage:empty{display:none}
+#lbPage .hpage{width:100%;border-radius:0;border:0;box-shadow:none}
+#lbPage .bubble{font-size:clamp(17px,4.4vw,24px);padding:14px 18px}
+#lbPage .capbox{font-size:clamp(17px,4.4vw,24px);padding:40px 15px 13px}
+#lbPage .narrbox{font-size:clamp(14px,3.8vw,20px);padding:10px 13px}
+#lightbox.zoom #lbPage{width:205%;max-width:none;margin:0;cursor:zoom-out}
+#lightbox.zoom #lbPage .bubble{font-size:31px;padding:20px 26px}
+#lightbox.zoom #lbPage .capbox{font-size:31px;padding:56px 20px 18px}
+#lightbox.zoom #lbPage .narrbox{font-size:26px;padding:14px 18px}
+#lbHint{position:fixed;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));margin:0 0 14px;background:rgba(7,3,8,.88);border:1px solid var(--line);color:#ffd7dd;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13.5px;padding:9px 18px;border-radius:999px;pointer-events:none;max-width:calc(100vw - 24px);text-align:center;z-index:101}
+#closeLb{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font-size:22px;font-weight:800;z-index:102;cursor:pointer}
 
 /* ---------- celular ---------- */
 @media(max-width:760px){
@@ -468,12 +479,13 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:76px;height:4px;bor
 <figure class="page"><img src="__SG12__" alt="Página 6 do Capítulo 1: cientista avisando Valentina que o núcleo está instável, Valentina mandando continuar o teste diante da aranha gigante, executivos pressionando pelo Projeto ARACNE e o close dela escolhendo o poder com olhos roxos" loading="lazy"></figure>
 <p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 7 de 8 — minutos antes da explosão</div>
-<figure class="hpage" role="img" aria-label="Página 7 do Capítulo 1: Amanda e as amigas tirando foto no festival, os alarmes começando no laboratório da VORTEX, Valentina trancando a câmara da aranha sozinha e a aranha do Projeto ARACNE atrás do vidro">
+<figure class="hpage" tabindex="0" role="button" aria-label="Página 7 do Capítulo 1: Amanda e as amigas tirando foto no festival, os alarmes começando no laboratório da VORTEX, Valentina trancando a câmara da aranha sozinha e a aranha do Projeto ARACNE atrás do vidro">
 <div class="hpanel q1" style="background-image:url(__SG11__)"><span class="narrbox">Minutos antes da explosão</span><span class="capbox">Foto! Todo mundo junto — <b>essa noite vai ficar pra história.</b></span></div>
 <div class="hpanel q1" style="background-image:url(__SG12__)"><span class="bubble">O núcleo não vai aguentar!</span><span class="capbox">Dentro da VORTEX, <b>os alarmes começaram.</b></span></div>
 <div class="hpanel q1" style="background-image:url(__SG9__)"><span class="bubble">Ninguém toca no meu projeto.</span><span class="capbox">Valentina trancou a câmara da aranha. <b>Sozinha.</b></span></div>
 <div class="hpanel q2" style="background-image:url(__SG10__)"><span class="narrbox">Projeto ARACNE</span><span class="capbox">Atrás do vidro, a aranha já tinha <b>escolhido o caminho.</b></span></div>
 </figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 8 de 8 — a onda atinge as duas</div>
 <figure class="page"><img src="__SG13__" alt="Página 8 do Capítulo 1: a explosão da VORTEX liberando a onda genética roxa sobre o festival, Amanda no chão com as veias vermelhas brilhando e os olhos vermelhos, Valentina atingida pela onda no laboratório com veias roxas e teias negras, e as duas silhuetas diante da lua vermelha — duas garotas, uma aranha, um destino" loading="lazy"></figure>
 <p class="zoomHint">Toque na página para ampliar e ler os balões</p>
@@ -498,26 +510,29 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:76px;height:4px;bor
 <figure class="page"><img src="__SG7__" alt="Página 5 do Capítulo 2: Valentina testando as garras de veneno roxo, vestindo o traje preto e roxo da Black Widow no espelho, achando o DNA e a foto da Amanda na tela e sorrindo nas sombras com a caçada começando" loading="lazy"></figure>
 <p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 6 de 8 — as amigas desconfiam</div>
-<figure class="hpage" role="img" aria-label="Página 6 do Capítulo 2: Amanda sumindo das conversas no celular, a amiga perguntando se ela esconde alguma coisa, os olhos vermelhos aparecendo por um segundo e a teia grudando no copo">
+<figure class="hpage" tabindex="0" role="button" aria-label="Página 6 do Capítulo 2: Amanda sumindo das conversas no celular, a amiga perguntando se ela esconde alguma coisa, os olhos vermelhos aparecendo por um segundo e a teia grudando no copo">
 <div class="hpanel q3" style="background-image:url(__SG11__)"><span class="narrbox">No dia seguinte</span><span class="capbox">Amanda sumia das conversas. <b>Chegava machucada. Distante.</b></span></div>
 <div class="hpanel q1" style="background-image:url(__SG11__)"><span class="bubble">Você tá escondendo alguma coisa...</span><span class="capbox">As amigas perceberam. <b>Claro que perceberam.</b></span></div>
 <div class="hpanel q2" style="background-image:url(__SG14__)"><span class="capbox">Por um segundo, os olhos dela <b>ficaram vermelhos.</b></span></div>
 <div class="hpanel q1" style="background-image:url(__SG14__)"><span class="bubble">Foi só... reflexo da luz!</span><span class="capbox">Ela sorriu e disfarçou. Mas a teia <b>grudou no copo.</b></span></div>
 </figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 7 de 8 — a visita</div>
-<figure class="hpage" role="img" aria-label="Página 7 do Capítulo 2: Amanda voltando para casa, uma teia negra na janela do quarto, uma aranha roxa desenhada na teia e Amanda percebendo que a Black Widow sabe onde ela mora">
+<figure class="hpage" tabindex="0" role="button" aria-label="Página 7 do Capítulo 2: Amanda voltando para casa, uma teia negra na janela do quarto, uma aranha roxa desenhada na teia e Amanda percebendo que a Black Widow sabe onde ela mora">
 <div class="hpanel q1" style="background-image:url(__SG14__)"><span class="narrbox">Naquela noite</span><span class="capbox">Amanda voltou pra casa achando que <b>ninguém tinha seguido ela.</b></span></div>
 <div class="hpanel q4" style="background-image:url(__SG4__)"><span class="capbox">Na janela do quarto: <b>uma teia negra.</b> Que não era dela.</span></div>
 <div class="hpanel q2" style="background-image:url(__SG17__)"><span class="capbox">No meio da teia, uma aranha roxa. <b>Um recado.</b></span></div>
 <div class="hpanel q4" style="background-image:url(__SG15__)"><span class="bubble">Ela sabe onde eu moro.</span><span class="capbox">O sentido aranha gritou. <b>A caçada tinha endereço.</b></span></div>
 </figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 8 de 8 — sem volta</div>
-<figure class="hpage" role="img" aria-label="Página 8 do Capítulo 2: Amanda destruindo a teia negra com a teia vermelha, treinando sozinha no telhado, puxando o capuz sob a lua vermelha e decidindo parar de fugir">
+<figure class="hpage" tabindex="0" role="button" aria-label="Página 8 do Capítulo 2: Amanda destruindo a teia negra com a teia vermelha, treinando sozinha no telhado, puxando o capuz sob a lua vermelha e decidindo parar de fugir">
 <div class="hpanel q3" style="background-image:url(__SG18__)"><span class="capbox">Amanda destruiu a teia negra <b>com a própria teia vermelha.</b></span></div>
 <div class="hpanel q1" style="background-image:url(__SG16__)"><span class="bubble">Mais rápido. Mais forte.</span><span class="capbox">Treino toda noite. <b>Sem plateia, sem desculpa.</b></span></div>
 <div class="hpanel q4" style="background-image:url(__SG14__)"><span class="narrbox">Sem volta</span><span class="capbox">O medo continuava lá. <b>Mas não mandava mais nela.</b></span></div>
 <div class="hpanel q4" style="background-image:url(__SG3__)"><span class="bubble">Se ela quer me caçar... vai me encontrar pronta.</span></div>
 </figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="next"><button data-goto="cap1">← Capítulo 1</button><button data-goto="cap3">Capítulo 3 →</button></div>
 </section>
 
@@ -539,22 +554,24 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:76px;height:4px;bor
 <figure class="page"><img src="__SG18__" alt="Página 5 do Capítulo 3: o sentido aranha da Amanda disparando diante de olhos roxos na sombra, a mulher-aranha protótipo atacando com teias negras, Amanda bloqueando com escudo de teia vermelha e a protótipo fugindo pela parede do beco" loading="lazy"></figure>
 <p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 6 de 8 — a cidade dividida</div>
-<figure class="hpage" role="img" aria-label="Página 6 do Capítulo 3: a TV debatendo se a garota aranha é heroína ou monstro, a multidão filmando com celulares, Amanda sozinha no telhado e salvando pessoas mesmo com a cidade com medo dela">
+<figure class="hpage" tabindex="0" role="button" aria-label="Página 6 do Capítulo 3: a TV debatendo se a garota aranha é heroína ou monstro, a multidão filmando com celulares, Amanda sozinha no telhado e salvando pessoas mesmo com a cidade com medo dela">
 <div class="hpanel q1" style="background-image:url(__SG19__)"><span class="narrbox">Heroína ou monstro?</span><span class="capbox">A TV debatia. As redes julgavam. <b>Nova Aurora estava dividida.</b></span></div>
 <div class="hpanel q2" style="background-image:url(__SG19__)"><span class="bubble">Quem é a garota aranha?!</span><span class="capbox">A polícia queria um nome. <b>Um rosto. Uma resposta.</b></span></div>
 <div class="hpanel q3" style="background-image:url(__SG20__)"><span class="bubble">Eu salvo eles... e eles têm medo de mim.</span></div>
 <div class="hpanel q4" style="background-image:url(__SG21__)"><span class="capbox">Mesmo assim, quando a cidade chamava... <b>ela ia.</b></span></div>
 </figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 7 de 8 — a ponte</div>
 <figure class="page"><img src="__SG22__" alt="Página 7 do Capítulo 3: um ônibus sem freio na ponte de Nova Aurora, Spider Girls chegando balançando na teia vermelha, segurando o ônibus com dezenas de teias presas nos pilares e a multidão aplaudindo e filmando sob a lua vermelha" loading="lazy"></figure>
 <p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 8 de 8 — o convite</div>
-<figure class="hpage" role="img" aria-label="Página 8 do Capítulo 3: uma teia negra gigante entre dois prédios formando uma aranha roxa, o recado da Black Widow mandando Amanda vir sozinha, Amanda lendo e apertando o capuz decidida para a guerra">
+<figure class="hpage" tabindex="0" role="button" aria-label="Página 8 do Capítulo 3: uma teia negra gigante entre dois prédios formando uma aranha roxa, o recado da Black Widow mandando Amanda vir sozinha, Amanda lendo e apertando o capuz decidida para a guerra">
 <div class="hpanel q4" style="background-image:url(__SG20__)"><span class="narrbox">Na noite seguinte</span><span class="capbox">Uma teia negra gigante entre dois prédios. <b>Uma aranha roxa desenhada nela.</b></span></div>
 <div class="hpanel q4" style="background-image:url(__SG7__)"><span class="bubble">Venha sozinha. — B.W.</span><span class="capbox">Black Widow. <b>Sem esconderijo dessa vez.</b></span></div>
 <div class="hpanel q1" style="background-image:url(__SG18__)"><span class="capbox">Amanda leu o recado duas vezes. <b>O coração acelerou.</b></span></div>
 <div class="hpanel q4" style="background-image:url(__SG3__)"><span class="bubble">Então é guerra.</span><span class="capbox">Ela apertou o capuz. <b>E foi.</b></span></div>
 </figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="next"><button data-goto="cap2">← Capítulo 2</button><button data-goto="cap4">Capítulo 4 →</button></div>
 </section>
 
@@ -576,26 +593,29 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:76px;height:4px;bor
 <figure class="page"><img src="__SG25__" alt="Página 5 do Capítulo 4: Black Widow surgindo dentro do vagão do metrô com teias negras selando as portas, Amanda protegendo os passageiros com escudo de teia vermelha, a luta de teias dentro do trem e os passageiros escapando enquanto a vilã recua nas sombras roxas" loading="lazy"></figure>
 <p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 6 de 8 — a protótipo livre</div>
-<figure class="hpage" role="img" aria-label="Página 6 do Capítulo 4: Amanda encontrando a mulher-aranha protótipo presa e sofrendo com o veneno roxo, libertando ela em vez de atacar e a protótipo fugindo mas olhando para trás em dúvida">
+<figure class="hpage" tabindex="0" role="button" aria-label="Página 6 do Capítulo 4: Amanda encontrando a mulher-aranha protótipo presa e sofrendo com o veneno roxo, libertando ela em vez de atacar e a protótipo fugindo mas olhando para trás em dúvida">
 <div class="hpanel q2" style="background-image:url(__SG18__)"><span class="narrbox">No beco, de novo</span><span class="capbox">A protótipo estava presa na própria teia. <b>Sofrendo com o veneno roxo.</b></span></div>
 <div class="hpanel q3" style="background-image:url(__SG18__)"><span class="capbox">Amanda podia atacar. <b>Em vez disso, libertou ela.</b></span></div>
 <div class="hpanel q1" style="background-image:url(__SG18__)"><span class="bubble">Você também foi vítima dela.</span></div>
 <div class="hpanel q4" style="background-image:url(__SG18__)"><span class="capbox">A protótipo fugiu pela parede... <b>mas olhou pra trás.</b> Em dúvida.</span></div>
 </figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 7 de 8 — a torre</div>
-<figure class="hpage" role="img" aria-label="Página 7 do Capítulo 4: Valentina recuando para a torre destruída da VORTEX, os casulos do exército dormindo, o convite da Black Widow e Amanda olhando a torre de longe sob a lua vermelha">
+<figure class="hpage" tabindex="0" role="button" aria-label="Página 7 do Capítulo 4: Valentina recuando para a torre destruída da VORTEX, os casulos do exército dormindo, o convite da Black Widow e Amanda olhando a torre de longe sob a lua vermelha">
 <div class="hpanel q3" style="background-image:url(__SG24__)"><span class="narrbox">Torre da VORTEX</span><span class="capbox">Valentina recuou pra onde tudo começou: <b>a torre destruída.</b></span></div>
 <div class="hpanel q4" style="background-image:url(__SG5__)"><span class="capbox">Lá dentro, dezenas de casulos dormiam. <b>Esperando uma gota.</b></span></div>
 <div class="hpanel q2" style="background-image:url(__SG6__)"><span class="bubble">Venha, pequena aranha. Termine o que a aranha começou.</span></div>
 <div class="hpanel q4" style="background-image:url(__SG23__)"><span class="capbox">De longe, Amanda olhou a torre. <b>Sabia que era armadilha. E ia mesmo assim.</b></span></div>
 </figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="pageLabel">Página 8 de 8 — a véspera</div>
-<figure class="hpage" role="img" aria-label="Página 8 do Capítulo 4: Amanda se despedindo das amigas sem contar o segredo, vestindo o traje em casa, prometendo voltar diante da lua vermelha e a torre da VORTEX ao longe no suspense">
+<figure class="hpage" tabindex="0" role="button" aria-label="Página 8 do Capítulo 4: Amanda se despedindo das amigas sem contar o segredo, vestindo o traje em casa, prometendo voltar diante da lua vermelha e a torre da VORTEX ao longe no suspense">
 <div class="hpanel q1" style="background-image:url(__SG11__)"><span class="narrbox">A véspera</span><span class="capbox">Ela se despediu das amigas rindo. <b>Sem contar o segredo.</b></span></div>
 <div class="hpanel q3" style="background-image:url(__SG23__)"><span class="capbox">Em casa, vestiu o traje devagar. <b>Capuz. Teias. Coragem.</b></span></div>
 <div class="hpanel q4" style="background-image:url(__SG23__)"><span class="bubble">Amanhã eu volto. Eu prometo.</span></div>
 <div class="hpanel q3" style="background-image:url(__SG24__)"><span class="capbox">Ela não sabia se era verdade. <b>A guerra das aranhas ia começar.</b></span></div>
 </figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
 <div class="next"><button data-goto="cap3">← Capítulo 3</button><button data-goto="cap5">Capítulo 5 — Final ★</button></div>
 </section>
 
@@ -744,7 +764,7 @@ Desenvolvimento, artes e estrutura: KRAZION STUDIO • Música: KRAZION.DJ
 </section>
 </div>
 
-<div id="lightbox" role="dialog" aria-label="Página ampliada"><button id="closeLb" aria-label="Fechar">✕</button><img id="lbImg" alt=""></div>
+<div id="lightbox" role="dialog" aria-label="Página ampliada"><button id="closeLb" aria-label="Fechar">✕</button><img id="lbImg" alt=""><div id="lbPage"></div><p id="lbHint">Toque na página para ampliar • arraste para ler</p></div>
 <script src="assets/dados-01.js"></script>
 <script src="assets/dados-02.js"></script>
 <script src="assets/dados-03.js"></script>
@@ -755,7 +775,6 @@ document.querySelectorAll('[src^="__SG"]').forEach(function(el){var m=el.getAttr
 document.querySelectorAll('[style*="__SG"]').forEach(function(el){el.setAttribute('style',el.getAttribute('style').replace(/__SG(\d+)__/g,function(_,n){return A[n]||_;}));});
 })();
 </script>
-
 <script>
 var bar=document.getElementById('progress');
 addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
@@ -766,12 +785,20 @@ function showTab(name){
 }
 document.querySelectorAll('nav button[data-tab]').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
 document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-goto'))})});
-var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbPage=document.getElementById('lbPage');
+function openLb(){lb.classList.remove('zoom');lb.classList.add('open');lb.scrollTop=0;lb.scrollLeft=0;document.body.style.overflow='hidden';document.getElementById('closeLb').focus()}
 document.querySelectorAll('.page img,.galItem img,.charImg').forEach(function(img){
- img.addEventListener('click',function(){lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.remove('zoom');lb.classList.add('open');lb.scrollTop=0});
+ img.addEventListener('click',function(){lbPage.innerHTML='';lbImg.style.display='';lbImg.src=img.src;lbImg.alt=img.alt;openLb()});
+});
+document.querySelectorAll('.hpage').forEach(function(page){
+ page.setAttribute('aria-label',(page.getAttribute('aria-label')||'Página em quadros')+'. Toque para ampliar e ler os balões.');
+ function abrir(){lbImg.style.display='none';lbImg.removeAttribute('src');lbPage.innerHTML='';var clone=page.cloneNode(true);clone.removeAttribute('tabindex');clone.removeAttribute('role');lbPage.appendChild(clone);openLb()}
+ page.addEventListener('click',abrir);
+ page.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}});
 });
 lbImg.addEventListener('click',function(){lb.classList.toggle('zoom')});
-function closeLb(){lb.classList.remove('open');lb.classList.remove('zoom');lbImg.src=''}
+lbPage.addEventListener('click',function(){lb.classList.toggle('zoom')});
+function closeLb(){lb.classList.remove('open');lb.classList.remove('zoom');lbImg.removeAttribute('src');lbPage.innerHTML='';document.body.style.overflow=''}
 document.getElementById('closeLb').addEventListener('click',closeLb);
 addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
 // Prévia da música: 1 minuto de SPIDER GIRL (KRAZION.DJ)
