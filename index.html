@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Spider Girls — Site Oficial | Temporada 1: O Despertar da Aranha</title>
+<meta name="description" content="Site oficial de Spider Girls: leia a Temporada 1 completa, O Despertar da Aranha — 5 capítulos, 35 páginas. Amanda Falcone contra Valentina Voss, a Black Widow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--bg:#070308;--panel:#130710;--panel2:#1a0a14;--red:#ff1230;--red2:#c4001d;--ink:#fff;--mut:#d3bcc6;--line:#33101f;--purple:#c99aff;--radius:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid #ff8fa0;outline-offset:3px;border-radius:6px}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red2),var(--red),#ff5c7a);width:0;z-index:70}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+.wrap{position:relative;z-index:1;width:min(1180px,100%);margin:0 auto;padding:0 18px 84px}
+
+/* ---------- menu fixo limpo ---------- */
+nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px max(18px,calc((100vw - 1180px)/2));background:rgba(7,3,8,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{background:none;border:0;cursor:pointer;color:#fff;font-family:Bangers,cursive;font-size:28px;letter-spacing:.07em;line-height:1;padding:6px 2px;white-space:nowrap}
+.brand span{color:var(--red)}
+.navTabs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.navTabs button{cursor:pointer;font:inherit;color:var(--mut);background:transparent;border:1px solid transparent;border-radius:999px;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:15.5px;padding:8px 13px;min-height:38px;transition:background .18s,color .18s,border-color .18s}
+.navTabs button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.navTabs button.on{color:#fff;background:linear-gradient(180deg,#e8002a,var(--red2));border-color:#ff3350}
+
+/* ---------- capa cheia ---------- */
+.hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:clamp(560px,calc(100svh - 118px),920px);display:flex;overflow:hidden;background:#000}
+.heroBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 42%}
+.heroShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,3,8,.92) 0%,rgba(7,3,8,.62) 46%,rgba(7,3,8,.12) 78%),linear-gradient(to top,var(--bg) 1%,transparent 46%)}
+.heroInner{position:relative;width:min(1180px,100%);margin:0 auto;padding:64px 18px 52px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-family:"Barlow Condensed";letter-spacing:.32em;text-transform:uppercase;color:#ff8fa0;font-weight:700;font-size:15px}
+.kicker::before{content:"";width:38px;height:2px;background:var(--red)}
+h1{font-family:Bangers,cursive;font-size:clamp(76px,15vw,172px);line-height:.88;margin:14px 0 4px;letter-spacing:.025em;text-shadow:5px 5px 0 rgba(196,0,29,.85),0 10px 44px rgba(0,0,0,.7)}
+h1 span{color:var(--red)}
+.tag{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(21px,4.6vw,34px);letter-spacing:.22em;text-transform:uppercase;color:#ffd7dd}
+.sub{color:var(--mut);max-width:620px;margin:16px 0 0;line-height:1.65;font-size:17px}
+.sub b{color:#fff}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.btn{background:linear-gradient(180deg,#ff1e3c,var(--red2));border:1px solid #ff3350;cursor:pointer;font:inherit;color:#fff;font-weight:800;font-size:16.5px;padding:15px 30px;border-radius:999px;min-height:52px;display:inline-flex;align-items:center;gap:9px;box-shadow:0 12px 30px rgba(196,0,29,.42);transition:transform .16s,box-shadow .16s,background .16s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(196,0,29,.55)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:rgba(19,7,16,.72);border:1px solid rgba(255,255,255,.34);box-shadow:none;backdrop-filter:blur(8px)}
+.btn.ghost:hover{border-color:var(--red);background:rgba(196,0,29,.24)}
+.heroStats{display:flex;gap:34px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
+.heroStats div{display:flex;flex-direction:column}
+.heroStats b{font-family:Bangers;font-size:34px;line-height:1;letter-spacing:.04em}
+.heroStats b em{font-style:normal;color:var(--red)}
+.heroStats span{font-family:"Barlow Condensed";letter-spacing:.2em;text-transform:uppercase;font-size:13.5px;color:var(--mut);font-weight:700;margin-top:4px}
+.meta{font-family:"Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:#ff8fa0}
+
+/* ---------- seções ---------- */
+.panel{display:none}.panel.active{display:block}
+h2{position:relative;font-family:Bangers;font-size:clamp(40px,7.5vw,62px);letter-spacing:.04em;line-height:1;margin:72px 0 18px;padding-bottom:16px;scroll-margin-top:80px}
+h2 span{color:var(--red)}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:76px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--red),transparent)}
+.panel>h2:first-child{margin-top:40px}
+.lead{color:var(--mut);line-height:1.7;max-width:780px;font-size:16.5px;margin:0}
+.lead b{color:#fff}
+
+/* ---------- cards de capítulos ---------- */
+.chapGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(min-width:700px){.chapGrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1020px){.chapGrid{grid-template-columns:repeat(5,1fr)}}
+.chapBtn{padding:0;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);color:#fff;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
+.chapBtn:hover,.chapBtn:active{transform:translateY(-4px);border-color:var(--red);box-shadow:0 18px 38px rgba(0,0,0,.55)}
+.chapCover{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.chapBtn:last-child{grid-column:span 2}
+.chapBtn:last-child .chapCover{aspect-ratio:16/9}
+@media(min-width:700px){.chapBtn:last-child{grid-column:auto}.chapBtn:last-child .chapCover{aspect-ratio:3/4}}
+.chapInfo{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1}
+.chapInfo small{font-family:"Barlow Condensed";letter-spacing:.24em;text-transform:uppercase;color:#ff8fa0;font-weight:700;font-size:13.5px}
+.chapInfo b{font-family:Bangers;font-size:26px;letter-spacing:.04em;line-height:1.08;margin:5px 0 6px}
+.chapInfo>span{color:var(--mut);font-size:13.5px;line-height:1.5;flex:1}
+.chapFoot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13.5px;color:#ffd7dd}
+.chapFoot i{font-style:normal;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--red);font-size:17px}
+.chapBtn:hover .chapFoot i{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* ---------- personagens / cards ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.cards:has(>:only-child){grid-template-columns:minmax(0,780px);justify-content:center}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:hidden}
+.card.vil{border-color:#3a145e}
+.charImg{width:calc(100% + 40px);margin:-20px -20px 18px;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;display:block;cursor:zoom-in}
+.cards:has(>:only-child) .charImg{aspect-ratio:16/9}
+.card h3{font-family:Bangers;font-size:34px;margin:2px 0 6px;letter-spacing:.04em;line-height:1.05}
+.card .role{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.22em;color:#ff8fa0;font-weight:700;font-size:14px}
+.card.vil .role{color:var(--purple)}
+.card p{color:var(--mut);line-height:1.65;font-size:15px}
+.quote{font-family:Bangers;font-size:24px;color:#fff;letter-spacing:.03em;border-top:1px solid var(--line);padding-top:14px}
+
+/* ---------- galeria ---------- */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(min-width:860px){.gallery{grid-template-columns:repeat(3,1fr)}}
+.galItem{position:relative;margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);cursor:zoom-in}
+.galItem img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .3s}
+.galItem:hover img{transform:scale(1.045)}
+.galItem figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.92) 62%);font-family:Bangers;font-size:24px;letter-spacing:.05em;color:#fff}
+.galItem figcaption span{display:block;color:var(--mut);font-family:Barlow;font-weight:500;font-size:13px;margin-top:2px;letter-spacing:0}
+
+/* ---------- poderes / números ---------- */
+.powers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(min-width:760px){.powers{grid-template-columns:repeat(3,1fr)}}
+.power{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px}
+.power b{display:block;font-family:Bangers;font-size:28px;letter-spacing:.05em;color:#fff}
+.power b::after{content:"";display:block;width:34px;height:3px;border-radius:99px;background:var(--red);margin-top:9px}
+.power span{color:var(--mut);font-size:14px;line-height:1.55;display:block;margin-top:10px}
+
+/* ---------- roteiro ---------- */
+.script{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
+@media(min-width:900px){.script{grid-template-columns:1fr 1fr}}
+.act{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.act.vil{border-color:#3a145e}
+.act h3{font-family:Bangers;font-size:31px;margin:0;letter-spacing:.04em;line-height:1.1}
+.act h3 span{color:var(--red)}
+.act.vil h3 span{color:var(--purple)}
+.act .where{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.18em;color:#ff8fa0;font-weight:700;font-size:14px;margin:6px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.act ol{margin:0;padding-left:22px;color:var(--mut);line-height:1.65;font-size:14.5px}
+.act li{margin-bottom:10px}
+.act li::marker{color:var(--red);font-weight:800}
+.act li b{color:#fff}
+.act .say{color:#ffd7dd;font-weight:600}
+.act .narr{display:inline-block;background:var(--red2);color:#fff;font-weight:700;font-size:12.5px;padding:2px 8px;border-radius:5px;letter-spacing:.03em}
+
+/* ---------- leitura dos capítulos ---------- */
+.chapter{max-width:800px;margin:0 auto}
+.chapHead{margin:44px 0 8px}
+.chapHead small{font-family:"Barlow Condensed";letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:#ff8fa0;font-size:14px}
+.chapTag{display:inline-block;background:linear-gradient(180deg,#e8002a,var(--red2));color:#fff;font-family:Bangers;font-size:clamp(30px,7vw,46px);letter-spacing:.04em;line-height:1.05;padding:10px 20px 8px;border-radius:12px;box-shadow:0 14px 34px rgba(196,0,29,.4);margin-top:10px}
+.pageLabel{display:flex;align-items:center;gap:14px;margin:34px 0 12px;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:14.5px;color:#ff8fa0}
+.pageLabel::after{content:"";flex:1;height:1px;background:var(--line)}
+.page{margin:0;border:2px solid rgba(255,255,255,.85);border-radius:10px;overflow:hidden;background:#000;box-shadow:0 24px 54px rgba(0,0,0,.6);cursor:zoom-in}
+.page img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover;background:#160812}
+.zoomHint{text-align:center;color:var(--mut);font-family:"Barlow Condensed";letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin:12px 0 0}
+.next{display:flex;gap:12px;margin-top:36px}
+.next button{flex:1;cursor:pointer;font:inherit;text-align:center;background:var(--panel2);border:1px solid var(--line);color:#fff;font-weight:800;padding:16px 10px;border-radius:999px;min-height:52px;transition:border-color .18s,background .18s}
+.next button:hover{border-color:var(--red);background:rgba(196,0,29,.2)}
+.hpage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#fff;border:2px solid rgba(255,255,255,.85);border-radius:10px;overflow:hidden;box-shadow:0 24px 54px rgba(0,0,0,.6);aspect-ratio:2/3;margin:0}
+.hpanel{position:relative;background-size:330% 330%;background-repeat:no-repeat;overflow:hidden;background-color:#160812}
+.q1{background-position:14% 14%}.q2{background-position:86% 14%}.q3{background-position:14% 86%}.q4{background-position:86% 86%}
+.qc{background-position:50% 50%}.qt{background-position:50% 9%}.qb{background-position:50% 91%}
+.bubble{position:absolute;top:10px;right:10px;max-width:76%;background:#fff;color:#141014;border-radius:46% 54% 52% 48%/58% 60% 40% 42%;padding:12px 16px;font-family:"Barlow Condensed";font-weight:700;font-size:clamp(15px,3.6vw,21px);line-height:1.15;text-align:center;box-shadow:3px 3px 0 rgba(0,0,0,.55);z-index:2}
+.bubble.left{right:auto;left:10px}
+.narrbox{position:absolute;top:10px;left:10px;max-width:78%;background:rgba(74,0,16,.94);border:1.5px solid var(--red);color:#ffd7dd;padding:8px 11px;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:clamp(13px,3.2vw,18px);line-height:1.2;z-index:2}
+.capbox{position:absolute;left:0;right:0;bottom:0;padding:34px 13px 11px;background:linear-gradient(transparent,rgba(0,0,0,.92) 55%);color:#fff;font-family:"Barlow Condensed";font-weight:600;font-size:clamp(15px,3.8vw,21px);line-height:1.25;z-index:2}
+.capbox b{color:#ff8fa0}
+
+/* ---------- informações ---------- */
+.ytBanner{position:relative;display:block;margin-top:26px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#000;text-decoration:none;box-shadow:0 24px 54px rgba(0,0,0,.55);transition:border-color .18s}
+.ytBanner:hover{border-color:var(--red)}
+.ytBanner img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ytShade{position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(0,0,0,.9));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:22px;text-align:center}
+.ytPlay{width:76px;height:54px;border-radius:15px;background:#ff0033;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(255,0,51,.5);margin-bottom:12px}
+.ytPlay svg{width:26px;height:26px;fill:#fff;margin-left:3px}
+.ytTitle{font-family:Bangers;font-size:clamp(30px,7vw,48px);letter-spacing:.05em;color:#fff;line-height:1;text-shadow:3px 3px 0 #000}
+.ytTitle span{color:var(--red)}
+.badgeSoon{display:inline-block;margin-top:10px;background:#fff;color:#141014;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:13px;padding:5px 14px;border-radius:999px}
+.creditGrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
+@media(min-width:760px){.creditGrid{grid-template-columns:repeat(3,1fr)}}
+.credit{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center}
+.credit .role{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.26em;color:#ff8fa0;font-weight:700;font-size:13.5px}
+.credit .who{font-family:Bangers;font-size:clamp(32px,6vw,40px);letter-spacing:.05em;line-height:1.05;margin:8px 0 8px}
+.credit .who span{color:var(--red)}
+.credit p{color:var(--mut);line-height:1.6;font-size:14.5px;margin:0}
+.spotBox{margin-top:26px;background:linear-gradient(180deg,#101010,#0b0b0b);border:1px solid #14532d;border-radius:20px;padding:30px 20px;text-align:center;box-shadow:0 24px 54px rgba(0,0,0,.5)}
+.spotLogo{width:72px;height:72px;margin:0 auto 12px;display:block}
+.spotBox .who{font-family:Bangers;font-size:clamp(32px,7vw,44px);letter-spacing:.05em;line-height:1.05}
+.spotBox .who span{color:#1db954}
+.spotBox p{color:var(--mut);line-height:1.65;margin:10px auto 0;max-width:540px}
+.spotBox p b{color:#fff}
+.preview{margin:22px auto 8px;max-width:560px;background:#161616;border:1px solid #2c2c2c;border-radius:16px;padding:16px;text-align:left}
+.previewTop{display:flex;gap:14px;align-items:center}
+.previewCover{width:58px;height:58px;border-radius:10px;object-fit:cover;object-position:50% 30%;flex:0 0 auto}
+.previewMeta{flex:1;min-width:0}
+.previewMeta b{display:block;font-family:Bangers;font-size:27px;letter-spacing:.05em;line-height:1;color:#fff}
+.previewMeta span{display:block;color:var(--mut);font-size:13.5px;margin-top:5px}
+.playBtn{width:58px;height:58px;border-radius:50%;border:0;background:#1db954;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 8px 24px rgba(29,185,84,.45);transition:transform .15s}
+.playBtn:hover{transform:scale(1.05)}
+.playBtn:active{transform:scale(.96)}
+.playBtn svg{width:26px;height:26px;fill:#04150a}
+.playBtn .icoPause{display:none}
+.playBtn.playing .icoPlay{display:none}
+.playBtn.playing .icoPause{display:block}
+.previewBar{display:flex;align-items:center;gap:10px;margin-top:16px}
+.previewTime{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut);min-width:36px;text-align:center}
+.previewBar input[type=range]{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:linear-gradient(90deg,#1db954 var(--p,0%),#333 var(--p,0%));cursor:pointer}
+.previewBar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px rgba(0,0,0,.6)}
+.previewBar input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0}
+.eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:34px;margin:18px 0 6px}
+.eq i{width:7px;border-radius:3px;background:#1db954;height:30%;animation:eqBounce 1s ease-in-out infinite;animation-play-state:paused}
+.spotBox.playing .eq i{animation-play-state:running}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}.eq i:nth-child(6){animation-delay:.3s}.eq i:nth-child(7){animation-delay:.15s}
+@keyframes eqBounce{0%,100%{height:25%}50%{height:100%}}
+.gameTeaser{position:relative;margin-top:26px;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:center;background:#000;box-shadow:0 24px 54px rgba(0,0,0,.55)}
+.gameTeaser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;display:block;opacity:.5}
+.gameTxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at center,transparent 0,rgba(0,0,0,.74) 100%)}
+.gameTxt .soon{font-family:"Barlow Condensed";letter-spacing:.42em;text-transform:uppercase;font-weight:700;color:#ff8fa0;font-size:clamp(15px,4vw,20px)}
+.gameTxt .gname{font-family:Bangers;font-size:clamp(46px,12vw,88px);line-height:.95;letter-spacing:.04em;text-shadow:4px 4px 0 var(--red2),-2px -2px 0 #000;margin:8px 0 2px}
+.gameTxt .gname span{color:var(--red)}
+.gameTxt .gyear{font-family:Bangers;font-size:clamp(36px,9vw,58px);color:#ffd7dd;letter-spacing:.16em;text-shadow:3px 3px 0 #000}
+
+/* ---------- final / rodapé ---------- */
+.final{text-align:center;margin-top:76px;padding:48px 22px 40px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse 90% 130% at 50% -10%,rgba(196,0,29,.32),transparent 60%),linear-gradient(180deg,var(--panel2),var(--panel))}
+.final .sub{margin-left:auto;margin-right:auto}
+.final .btns{justify-content:center}
+.continua{font-family:Bangers;font-size:clamp(46px,11vw,80px);color:var(--red);letter-spacing:.05em;line-height:1;text-shadow:3px 3px 0 #000}
+.credits{margin-top:38px;border-top:1px solid var(--line);padding-top:24px;text-align:center;color:var(--mut);line-height:1.85;font-size:14.5px}
+.credits .brand{font-family:Bangers;font-size:40px;color:var(--red);letter-spacing:.08em;line-height:1.1;padding:0;cursor:default}
+
+/* ---------- lightbox ---------- */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:100;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#lightbox.open{display:block}
+#lightbox img{display:block;margin:0 auto;width:100%;max-width:900px;cursor:zoom-in}
+#lightbox.zoom img{width:190%;max-width:none;cursor:zoom-out}
+#closeLb{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font-size:22px;font-weight:800;z-index:101;cursor:pointer}
+
+/* ---------- celular ---------- */
+@media(max-width:760px){
+ nav{flex-direction:column;align-items:stretch;gap:6px;padding:8px 12px 10px}
+ .brand{text-align:center;font-size:25px;padding:2px}
+ .navTabs{justify-content:center;gap:3px}
+ .navTabs button{font-size:13.5px;padding:7px 10px;min-height:34px;letter-spacing:.06em}
+ .hero{min-height:clamp(540px,calc(100svh - 112px),760px)}
+ .heroBg{object-position:64% 38%}
+ .heroShade{background:linear-gradient(90deg,rgba(7,3,8,.72),rgba(7,3,8,.28) 70%),linear-gradient(to top,var(--bg) 2%,rgba(7,3,8,.55) 42%,transparent 72%)}
+ .heroInner{padding:40px 18px 40px}
+ .heroStats{gap:24px;margin-top:28px}
+ .btn{padding:14px 24px;font-size:15.5px}
+ h2{margin-top:56px}
+ .act{padding:20px}
+}
+@media(min-width:761px){.hero{min-height:clamp(600px,calc(100svh - 62px),920px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eq i{animation:none;height:55%}.btn,.chapBtn,.galItem img{transition:none}.btn:hover,.chapBtn:hover{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div id="progress"></div>
+<nav aria-label="Menu do site">
+<button class="brand" data-goto="inicio" aria-label="Spider Girls — voltar ao início">SPIDER <span>GIRLS</span></button>
+<div class="navTabs" role="tablist" aria-label="Abas da história">
+<button role="tab" data-tab="inicio" class="on" aria-selected="true">Início</button><button role="tab" data-tab="roteiro" aria-selected="false">Roteiro</button><button role="tab" data-tab="cap1" aria-selected="false">Cap. 1</button><button role="tab" data-tab="cap2" aria-selected="false">Cap. 2</button><button role="tab" data-tab="cap3" aria-selected="false">Cap. 3</button><button role="tab" data-tab="cap4" aria-selected="false">Cap. 4</button><button role="tab" data-tab="cap5" aria-selected="false">Cap. 5 ★</button><button role="tab" data-tab="personagens" aria-selected="false">Personagens</button><button role="tab" data-tab="informacoes" aria-selected="false">Informações</button>
+</div>
+</nav>
+<div class="wrap">
+<section class="panel active" id="panel-inicio">
+<header class="hero">
+<img class="heroBg" src="__SG0__" alt="Spider Girls de capuz preto e vermelho sobre Nova Aurora sob a lua vermelha, arte oficial KRAZION">
+<div class="heroShade"></div>
+<div class="heroInner">
+<div class="kicker">KRAZION STUDIO apresenta</div>
+<h1>SPIDER <span>GIRLS</span></h1>
+<div class="tag">Temporada 1 — O Despertar da Aranha</div>
+<p class="sub"><b>Amanda Falcone</b>, picada pela aranha do Projeto ARACNE, contra <b>Valentina Voss</b> — a cientista que a onda genética transformou na vilã <b>Black Widow</b>. A história completa, do começo ao suspense final.</p>
+<div class="btns"><button class="btn" data-goto="cap1">▶ Ler agora</button><button class="btn ghost" data-goto="informacoes" data-play="1">♪ Ouvir a prévia</button></div>
+<div class="heroStats">
+<div><b>5</b><span>Capítulos</span></div>
+<div><b>35</b><span>Páginas desenhadas</span></div>
+<div><b>1<em>★</em></b><span>Suspense final</span></div>
+</div>
+</div>
+</header>
+<h2>AS <span>PÁGINAS</span></h2>
+<p class="lead">A Temporada 1 completa: <b>8 páginas em cada um dos Capítulos 1 a 4</b> e <b>3 páginas no Capítulo 5 final</b>. Toque num capítulo para ler — e toque na página para ampliar os balões.</p>
+<div class="chapGrid">
+<button class="chapBtn" data-goto="cap1"><img class="chapCover" src="__SG1__" alt="" loading="lazy"><span class="chapInfo"><small>Capítulo 1</small><b>AMANDA FALCONE</b><span>A mordida, a explosão da VORTEX e o nascimento da Black Widow.</span><span class="chapFoot">8 páginas <i>→</i></span></span></button>
+<button class="chapBtn" data-goto="cap2"><img class="chapCover" src="__SG2__" alt="" loading="lazy"><span class="chapInfo"><small>Capítulo 2</small><b>ALGO ESTÁ ERRADO</b><span>Os poderes despertam, o traje da vilã e o começo da caçada.</span><span class="chapFoot">8 páginas <i>→</i></span></span></button>
+<button class="chapBtn" data-goto="cap3"><img class="chapCover" src="__SG3__" alt="" loading="lazy"><span class="chapInfo"><small>Capítulo 3</small><b>O PRIMEIRO SALTO</b><span>Nasce a heroína de Nova Aurora — e o primeiro teste da vilã.</span><span class="chapFoot">8 páginas <i>→</i></span></span></button>
+<button class="chapBtn" data-goto="cap4"><img class="chapCover" src="__SG4__" alt="" loading="lazy"><span class="chapInfo"><small>Capítulo 4</small><b>BLACK WIDOW</b><span>O confronto, a luta no metrô e o exército de aranhas.</span><span class="chapFoot">8 páginas <i>→</i></span></span></button>
+<button class="chapBtn" data-goto="cap5"><img class="chapCover" src="__SG5__" alt="" loading="lazy"><span class="chapInfo"><small>Capítulo 5 — Final ★</small><b>A GUERRA DAS ARANHAS</b><span>O exército acorda, uma gota de sangue e o suspense que muda tudo.</span><span class="chapFoot">3 páginas <i>→</i></span></span></button>
+</div>
+<h2>PERSONAGENS <span>EM DESTAQUE</span></h2>
+<div class="cards">
+<article class="card"><img class="charImg" src="__SG3__" alt="Spider Girls de capuz preto e vermelho sobre Nova Aurora" loading="lazy"><div class="role">A heroína</div><h3>AMANDA FALCONE</h3><p>Picada pela aranha do Projeto ARACNE, a garota comum de Nova Aurora virou Spider Girls: teias vermelhas, olhos vermelhos e um instinto que avisa o perigo antes dele chegar.</p><p class="quote">“Na teia ninguém escapa!”</p></article>
+<article class="card vil"><img class="charImg" src="__SG4__" alt="Black Widow entre teias negras com olhos roxos" loading="lazy"><div class="role">A vilã</div><h3>VALENTINA VOSS</h3><p>A cientista-chefe da VORTEX que a onda genética transformou na Black Widow. Teias negras, veneno roxo e um exército de mulheres-aranha esperando uma gota de sangue.</p><p class="quote">“Só preciso de uma gota.”</p></article>
+<article class="card vil"><img class="charImg" src="__SG6__" alt="A garota misteriosa de um olho vermelho e um roxo segurando Amanda" loading="lazy"><div class="role">O mistério</div><h3>A GAROTA DE DOIS OLHOS</h3><p>Um olho vermelho, um olho roxo. Ela segurou a Amanda no ar no último quadro da temporada — e ninguém sabe quem ela é. Ainda.</p><p class="quote">“Você não está sozinha.”</p></article>
+</div>
+<div class="btns"><button class="btn ghost" data-goto="personagens">Conhecer todos os personagens</button></div>
+
+<h2>ARTES DOS <span>PERSONAGENS</span></h2>
+<p class="lead">As artes oficiais da Temporada 1 — toque em qualquer arte para ampliar.</p>
+<div class="gallery">
+<figure class="galItem"><img src="__SG3__" alt="Arte oficial da Spider Girls lançando teia vermelha sobre Nova Aurora" loading="lazy"><figcaption>Spider Girls<span>Amanda Falcone, a heroína de Nova Aurora</span></figcaption></figure>
+<figure class="galItem"><img src="__SG4__" alt="Arte oficial da Black Widow entre teias negras com olhos roxos" loading="lazy"><figcaption>Black Widow<span>Valentina Voss, a vilã do Projeto ARACNE</span></figcaption></figure>
+<figure class="galItem"><img src="__SG1__" alt="Arte da Amanda Falcone na noite da mordida em Nova Aurora" loading="lazy"><figcaption>Amanda Falcone<span>A noite que mudou tudo</span></figcaption></figure>
+<figure class="galItem"><img src="__SG7__" alt="Arte da Valentina vestindo o traje da Black Widow" loading="lazy"><figcaption>O traje da vilã<span>Veneno roxo e teias negras</span></figcaption></figure>
+<figure class="galItem"><img src="__SG5__" alt="Arte da Guerra das Aranhas com os casulos do exército da Black Widow" loading="lazy"><figcaption>Guerra das Aranhas<span>O exército acorda — Capítulo 5</span></figcaption></figure>
+<figure class="galItem"><img src="__SG6__" alt="Arte do suspense final com a garota de dois olhos" loading="lazy"><figcaption>A garota de dois olhos<span>Um olho vermelho, um roxo — o mistério</span></figcaption></figure>
+</div>
+<h2>SOBRE A <span>TEMPORADA 1</span></h2>
+<p class="lead"><b>O Despertar da Aranha</b> conta a origem completa: a explosão da VORTEX BIOTECH, a mordida que mudou Amanda Falcone, a onda genética que criou a Black Widow e a guerra das aranhas que fecha a temporada em suspense. São <b>5 capítulos e 35 páginas</b> desenhadas, com o roteiro completo — cena a cena, com todos os diálogos — na aba Roteiro.</p>
+<div class="powers">
+<div class="power"><b>5 capítulos</b><span>Da mordida à Guerra das Aranhas, cada capítulo na sua aba.</span></div>
+<div class="power"><b>35 páginas</b><span>Páginas desenhadas com balões — toque para ampliar e ler.</span></div>
+<div class="power"><b>Roteiro completo</b><span>Todas as cenas e diálogos, incluindo como a vilã ganhou os poderes.</span></div>
+</div>
+<section class="final">
+<div class="continua">TEMPORADA 2…</div>
+<p class="sub">Valentina tem uma gota do sangue. O exército acordou. E uma garota de dois olhos segurou a Amanda no ar. A continuação vem aí.</p>
+<div class="btns"><button class="btn" data-goto="cap5">Ler o final com suspense</button></div>
+<div class="credits"><div class="brand">KRAZION</div>Spider Girls — Site Oficial<br>Temporada 1: O Despertar da Aranha • Nova Aurora • Projeto ARACNE</div>
+</section>
+</section>
+
+<section class="panel" id="panel-roteiro">
+<h2>ROTEIRO <span>COMPLETO</span></h2>
+<p class="lead">Temporada 1 inteira, do começo ao fim: a mordida, os poderes, o primeiro salto, o nascimento da heroína e o confronto com a Black Widow. Cada cena abaixo vira um quadro nas páginas desenhadas logo depois — agora o roteiro completo tem <b>35 páginas</b> em <b>5 capítulos</b> (8 + 8 + 8 + 8 + 3), e <b>todas as 35 páginas estão nas abas dos capítulos</b> — 26 páginas em arte cheia e 9 páginas em quadros com diálogos. Enredo longo da vilã: como Valentina ganhou os poderes, aprendeu a usá-los, caçou a Amanda, preparou a armadilha, despertou o exército de aranhas e o que exatamente ela quer com o sangue da Amanda. E o <b>Capítulo 5</b> fecha a temporada com suspense: o exército acorda, Valentina consegue uma gota do sangue da Amanda, ela cai — e uma garota misteriosa de um olho vermelho e um roxo a segura.</p>
+<div class="script">
+
+<article class="act">
+<h3>CAPÍTULO 1: <span>AMANDA FALCONE</span></h3>
+<div class="where">Nova Aurora — a noite que muda tudo</div>
+<ol>
+<li><span class="narr">Narração: “Nova Aurora. Amanda Falcone, 21 anos.”</span> Amanda chega à cidade à noite, lua vermelha no céu. <span class="say">Amanda: “Hoje a noite é minha!”</span></li>
+<li><span class="narr">“Festival de Tecnologia e Música.”</span> Amanda de costas, olhando o palco roxo e a multidão. Uma garota comum, com uma vida normal — amigos, sonhos e vontade de aproveitar.</li>
+<li><span class="narr">“A VORTEX BIOTECH explodiu.”</span> <b>BOOM!</b> O laboratório vizinho explode. Uma experiência científica sai do controle.</li>
+<li><span class="narr">“O Projeto ARACNE escapou.”</span> Nos escombros em chamas, a aranha geneticamente modificada foge da instalação.</li>
+<li>A aranha morde o braço da Amanda. <span class="say">Amanda: “AI! O que é isso?!”</span></li>
+<li><span class="narr">“O veneno entrou no sangue dela.”</span> Dor intensa, veias vermelhas brilhando, olhos ficando vermelhos.</li>
+<li><span class="narr">“E a vida dela nunca mais foi a mesma.”</span> Amanda sentada no telhado, olhando Nova Aurora sob a lua vermelha.</li>
+<li><b>Página 2 —</b> <span class="narr">“Ela fugiu sem olhar para trás.”</span> Amanda corre pelo beco segurando o braço mordido, a explosão ao fundo. <span class="say">“Preciso sair daqui...”</span></li>
+<li>Em casa, febre e veias vermelhas brilhando no braço. <span class="say">“Minha cabeça... tá queimando.”</span></li>
+<li><span class="narr">“Naquela noite, ela sonhou com uma teia...”</span> Amanda flutuando numa teia vermelha gigante, a sombra da aranha atrás.</li>
+<li>Amanda desaba na cama sob a lua vermelha. <span class="say">“Amanhã tudo volta ao normal... né?”</span></li>
+<li><b>Página 3 — a vilã ganha os poderes.</b> <span class="narr">“Enquanto isso, dentro da VORTEX...”</span> Valentina Voss diante da câmara da aranha do Projeto ARACNE. <span class="say">Valentina: “O Projeto ARACNE vai mudar o mundo.”</span></li>
+<li><span class="narr">“A explosão liberou a onda genética.”</span> A onda roxa atinge a Valentina no laboratório. <span class="say">“Não! O núcleo!”</span></li>
+<li>Veias roxas brilhando, olhos ficando roxos, teias negras saindo dos dedos. <span class="say">“Meu corpo... tá mudando!”</span></li>
+<li><span class="narr">“Naquela noite, nasceu a Black Widow.”</span> Valentina se levanta entre teias negras. <span class="say">“Então é assim que se sente o poder...”</span></li>
+<li><b>Página 4 (flashback explicativo) —</b> <span class="narr">“Dias antes, na VORTEX BIOTECH...”</span> Valentina de jaleco apresenta a aranha gigante na câmara de vidro aos executivos. <span class="say">Valentina: “O Projeto ARACNE cria o soldado perfeito.”</span></li>
+<li>Close na aranha preta e vermelha atrás do vidro. <span class="narr">“Força, agilidade e teias no mesmo corpo.”</span> Não era uma cura: era uma arma viva.</li>
+<li>Amanda rindo com os amigos no festival, antes da mordida. <span class="narr">“Amanda só queria aproveitar a noite.”</span> <span class="say">“Hoje ninguém me segura!”</span></li>
+<li><span class="narr">“Mas o núcleo estava instável...”</span> O núcleo roxo racha e explode; Valentina manda evacuar. <span class="say">“Evacuem o laboratório, AGORA!”</span> <b>BOOM!</b> Foi assim que a aranha escapou — e a onda genética atingiu as duas.</li>
+<li><b>Página 5 (desenhada) — a Amanda antes de tudo.</b> Amanda rindo com as amigas no festival. <span class="narr">“Amanda só queria viver.”</span> <span class="say">“Hoje é nossa noite!”</span> Olhando Nova Aurora: <span class="say">“Um dia essa cidade vai conhecer meu nome.”</span> Sem poderes, sem medo — caminhando em direção à VORTEX sem saber o que vinha.</li>
+<li><b>Página 6 (desenhada) — o alerta ignorado.</b> Dentro da VORTEX, um cientista avisa Valentina: <span class="say">“O núcleo está instável!”</span> Ela, diante da aranha gigante: <span class="say">“Continuem o teste.”</span> Os executivos pressionam: <span class="say">“O Projeto ARACNE não pode parar.”</span> <span class="narr">“Ela escolheu o poder.”</span></li>
+<li><b>Página 7 (página em quadros) — minutos antes da explosão.</b> Amanda e as amigas tiram foto no festival; no laboratório, os alarmes começam e os cientistas correm. Valentina tranca a câmara da aranha sozinha. <span class="say">Valentina: “Ninguém toca no meu projeto.”</span></li>
+<li><b>Página 8 (desenhada) — a onda.</b> A explosão vista dos dois lados ao mesmo tempo: Amanda caindo com a mordida no braço e Valentina sendo atingida pela onda genética roxa. <span class="narr">“Duas garotas. Uma aranha. Um destino.”</span></li>
+</ol>
+</article>
+
+<article class="act">
+<h3>CAPÍTULO 2: <span>ALGO ESTÁ ERRADO</span></h3>
+<div class="where">Na manhã seguinte — os poderes despertam</div>
+<ol>
+<li>Amanda acorda e a mão gruda na parede com brilho vermelho. <span class="say">“Minha mão tá grudando?!”</span></li>
+<li>No espelho, olhos vermelhos. <span class="say">“O que tá acontecendo comigo?”</span> Força, reflexos e um novo sentido.</li>
+<li>Ela escala a parede do prédio por fora. <span class="say">“Eu consigo escalar!”</span></li>
+<li>Teia vermelha sai do pulso dela. <b>THWIP!</b> <span class="say">“Teias... dos meus pulsos?!”</span></li>
+<li>No beco, um bandido armado tenta assaltar Amanda. <span class="say">Bandido: “Passa o celular, garota!”</span></li>
+<li><span class="narr">“Ela viu o perigo antes de acontecer.”</span> O corpo reage sozinho: Amanda desvia do tiro antes dele sair.</li>
+<li>O bandido fica preso numa teia vermelha gigante. <span class="say">Bandido: “AAAH! Me solta!”</span> <span class="say">Amanda: “Cuidado onde você pisa.”</span></li>
+<li><span class="narr">“Naquela noite, nasceu Spider Girls.”</span> Agachada no telhado: <span class="say">“Essa cidade vai precisar de mim.”</span></li>
+<li><b>Página 2 —</b> <span class="narr">“Ninguém viu ela voltar.”</span> Amanda entra pela janela do quarto. <span class="say">“Consegui...”</span></li>
+<li>Na cozinha, ela esmaga um copo sem querer. <b>CRACK!</b> <span class="say">“Eu nem apertei forte!”</span></li>
+<li><span class="narr">“Ela ouvia a cidade inteira.”</span> Sirenes, passos e corações ao mesmo tempo. <span class="say">“Tudo... ao mesmo tempo.”</span></li>
+<li>Amanda puxa o capuz preto sob a lua vermelha. <span class="say">“Ninguém pode saber. Ainda não.”</span></li>
+<li><b>Página 3 —</b> <span class="narr">“Amanda aprendia a controlar os poderes.”</span> Ela se equilibra numa teia vermelha entre os telhados. <span class="say">“Calma... um passo de cada vez.”</span></li>
+<li><span class="narr">“Valentina aprendia a usar os dela.”</span> Nas ruínas da VORTEX, ela levanta destroços de metal com teias negras. <span class="say">“Mais forte. Muito mais forte.”</span></li>
+<li>Valentina vê a Amanda nas câmeras de segurança. <span class="say">“A aranha escapou... mas deixou um rastro.”</span></li>
+<li><span class="narr">“E a caçada começou.”</span> Amanda sente o perigo no telhado; ao longe, a sombra da Black Widow observa. <span class="say">“Alguém tá me observando...”</span></li>
+<li><b>Página 4 (desenhada) — testando os limites.</b> Amanda levanta um contêiner de metal no telhado: <span class="say">“Eu tô ficando mais forte...”</span> O sentido aranha avisa antes dos destroços caírem; ela salva uma criança com rede de teia vermelha: <span class="say">“Te peguei!”</span> Mas olha as veias brilhando, preocupada: <span class="say">“Mas até quando eu controlo isso?”</span></li>
+<li><b>Página 5 (desenhada) — o traje da Black Widow.</b> Valentina testa as garras de veneno roxo derretendo metal: <span class="say">“Veneno perfeito.”</span> Veste o traje preto e roxo diante do espelho — <span class="narr">“Nasce a Black Widow.”</span> Acha o DNA e a foto da Amanda na tela: <span class="say">“Achei você, Amanda. A caçada começou.”</span></li>
+<li><b>Página 6 (página em quadros) — as amigas desconfiam.</b> Amanda some das conversas, chega machucada, olhos vermelhos por um segundo. <span class="say">Amiga: “Você tá escondendo alguma coisa...”</span> Amanda sorri e disfarça, mas a teia gruda no copo.</li>
+<li><b>Página 7 (página em quadros) — a visita.</b> Amanda volta pra casa e encontra uma teia negra na janela do quarto, com uma aranha roxa desenhada. <span class="say">“Ela sabe onde eu moro.”</span></li>
+<li><b>Página 8 (página em quadros) — sem volta.</b> Amanda queima a teia negra com a teia vermelha e decide parar de fugir: <span class="say">“Se ela quer me caçar... vai me encontrar pronta.”</span></li>
+</ol>
+</article>
+
+<article class="act">
+<h3>CAPÍTULO 3: <span>O PRIMEIRO SALTO</span></h3>
+<div class="where">Nova Aurora — nasce a heroína</div>
+<ol>
+<li>Amanda no topo do prédio, olhando a rua lá embaixo. <span class="say">“Se eu cair... já era.”</span></li>
+<li>Ela salta entre os prédios presa na teia vermelha. <b>THWIP!</b> <span class="say">“EU CONSIGO!”</span></li>
+<li>Girando no ar sobre a cidade. <span class="narr">“Superforça. Agilidade. Sentido aranha.”</span></li>
+<li>Um carro desgovernado vai pra cima de uma mulher na rua. <span class="say">Mulher: “SOCORRO!”</span></li>
+<li>Amanda segura o carro com as teias e salva a mulher. <span class="say">“Você tá bem?”</span></li>
+<li><span class="narr">“Nova Aurora viu a heroína pela primeira vez.”</span> A multidão filma com os celulares.</li>
+<li><span class="narr">“Um novo traje. Um novo símbolo.”</span> Amanda costura o traje preto com capuz e a aranha vermelha no peito.</li>
+<li>De capuz, mão estendida com a teia vermelha, lua vermelha atrás. <span class="say">“Eu sou Spider Girls. Na teia ninguém escapa!”</span></li>
+<li><b>Página 2 —</b> <span class="narr">“No dia seguinte, a cidade só falava dela.”</span> Multidão filmando o telão com a foto da heroína. <span class="say">“Quem é a garota aranha?!”</span></li>
+<li>No telhado, Amanda lê o celular e sorri. <span class="say">“Garota aranha? Gostei.”</span></li>
+<li><span class="narr">“Mas Nova Aurora não dorme.”</span> Ela salta do telhado soltando a teia. <b>THWIP!</b></li>
+<li>Dois ladrões pendurados numa teia gigante no poste, a polícia chegando. <span class="say">Ladrão: “Ela deixou a gente pendurado!”</span></li>
+<li><b>Página 3 —</b> <span class="narr">“Nova Aurora confiava nela.”</span> Amanda segura um letreiro caindo com as teias e salva mãe e filha. <span class="say">“Obrigada, Spider Girls!”</span></li>
+<li>A multidão filma e aplaude; Amanda acena tímida do poste. <span class="say">“Eu só fiz o que precisava.”</span></li>
+<li>Valentina assiste tudo da tela do laboratório secreto. <span class="say">“Brilha, pequena aranha. Brilha enquanto pode.”</span></li>
+<li><span class="narr">“A armadilha estava pronta.”</span> Valentina diante do mapa da cidade e da teia gigante. <span class="say">“Na próxima noite, você vem até mim.”</span></li>
+<li><b>Página 4 (desenhada) — o incêndio.</b> <span class="narr">“Nova Aurora chamou.”</span> Amanda entra balançando na teia vermelha num prédio em chamas, tira uma senhora da fumaça: <span class="say">“Segura em mim!”</span> A multidão e os bombeiros aplaudem: <span class="say">“Ela salvou todo mundo!”</span> <span class="narr">“Heroína para uns. Mistério para outros.”</span></li>
+<li><b>Página 5 (desenhada) — o primeiro teste.</b> No beco, o sentido aranha dispara: olhos roxos na sombra. <span class="say">Amanda: “Quem tá aí?!”</span> Uma mulher-aranha protótipo ataca com teias negras — <span class="narr">“O primeiro teste da Black Widow.”</span> Amanda bloqueia com escudo de teia: <span class="say">“Você não é como eu!”</span> A protótipo foge pela parede: <span class="say">“Ela mandou você, né?”</span></li>
+<li><b>Página 6 (página em quadros) — a cidade dividida.</b> TV e redes discutem: heroína ou monstro? A polícia quer identificar a garota aranha. Amanda assiste do telhado: <span class="say">“Eu salvo eles... e eles têm medo de mim.”</span></li>
+<li><b>Página 7 (desenhada) — a ponte.</b> Um ônibus perde o freio na ponte; Amanda segura com dezenas de teias vermelhas até parar. A cidade inteira filma. Dessa vez, aplauso sem medo.</li>
+<li><b>Página 8 (página em quadros) — o convite.</b> Uma teia negra gigante aparece entre dois prédios formando uma aranha roxa, com um recado: <span class="say">“Venha sozinha. — B.W.”</span> Amanda aperta o capuz: <span class="say">“Então é guerra.”</span></li>
+</ol>
+</article>
+
+<article class="act vil">
+<h3>CAPÍTULO 4: <span>BLACK WIDOW</span></h3>
+<div class="where">As sombras — Valentina Voss</div>
+<ol>
+<li><span class="narr">“Nas sombras, a Black Widow esperava.”</span> Valentina surge entre teias negras. <span class="say">“Finalmente... a pequena aranha apareceu.”</span></li>
+<li>Close nos olhos roxos da vilã. <span class="say">Valentina: “Eu criei o Projeto ARACNE, Amanda.”</span> Ela era a cientista-chefe da VORTEX — e a onda genética também a transformou.</li>
+<li>Amanda encara a vilã. <span class="say">“Então foi você que fez isso comigo!”</span></li>
+<li>Valentina estende as garras com teias negras. <span class="say">“Seu sangue vai criar meu exército.”</span></li>
+<li>Luta nos telhados: teias vermelhas contra teias negras. <b>POW!</b></li>
+<li>Amanda presa na teia negra da Black Widow. <span class="say">“Eu não vou virar sua arma!”</span></li>
+<li>Amanda arrebenta a teia negra e prende a Valentina numa teia vermelha gigante. <span class="say">“Na teia ninguém escapa!”</span></li>
+<li>Valentina escapa nas sombras roxas. <span class="say">“Isso não acabou, pequena aranha.”</span> <span class="narr">“CONTINUA NA TEMPORADA 2...”</span></li>
+<li><b>Página 2 (epílogo) —</b> <span class="narr">“A Black Widow tinha escapado.”</span> Amanda sozinha no telhado, traje rasgado. <span class="say">“Ela vai voltar. Eu sei.”</span></li>
+<li>Valentina no laboratório secreto, diante do tubo com a aranha vermelha e a foto da Amanda na tela. <span class="say">“Fase dois, minha pequena aranha.”</span></li>
+<li><span class="narr">“Então ela se preparou.”</span> Amanda costura e conserta o traje em casa.</li>
+<li>Spider Girls agachada diante da lua vermelha gigante, teia saindo da mão. <span class="say">“Pode vir, Black Widow. Eu vou estar esperando.”</span></li>
+<li><b>Página 3 — fase dois.</b> <span class="narr">“A fase dois já tinha começado.”</span> Valentina injeta veneno roxo nos casulos de teia negra. <span class="say">“Acordem, minhas filhas.”</span></li>
+<li>Os casulos se abrem: silhuetas de mulheres-aranha de olhos roxos atrás da vilã. <span class="say">“Meu exército de aranhas...”</span></li>
+<li><span class="narr">“Amanda sentiu o perigo de longe.”</span> Tempestade roxa sobre a torre da VORTEX. <span class="say">“Isso não é só a Black Widow...”</span></li>
+<li>Quadro final: Amanda lança a teia vermelha, o exército da Black Widow nas sombras. <span class="say">“Se quer minha cidade, vai ter que passar por mim!”</span> <span class="narr">“TEMPORADA 2 VEM AÍ...”</span></li>
+<li><b>Página 4 (o plano explicado) —</b> <span class="narr">“O plano da Black Widow era simples.”</span> Valentina diante da tela com a foto e o DNA da Amanda. <span class="say">“O sangue dela completa meu exército.”</span></li>
+<li><span class="narr">“Dezenas de mulheres-aranha dormindo.”</span> Valentina caminha entre os casulos de olhos roxos. <span class="say">“Falta só a chave: Amanda.”</span> Sem o sangue da aranha original, o exército não acorda de verdade.</li>
+<li><span class="narr">“Amanda sabia. E se preparou.”</span> Treino sozinha no telhado sob a lua vermelha. <span class="say">“Mais rápido. Mais forte.”</span></li>
+<li><span class="narr">“A guerra das aranhas vai começar.”</span> Amanda lança a teia vermelha; do outro lado, Valentina e o exército nas sombras roxas. <span class="say">“Pode vir. Eu não recuo!”</span> <span class="narr">“TEMPORADA 2 VEM AÍ...”</span></li>
+<li><b>Página 5 (desenhada) — a luta no metrô.</b> Valentina ataca Amanda num vagão vazio, teias negras prendendo as portas. Amanda protege os passageiros e arrebenta a teia: <span class="say">“Aqui não. Longe deles.”</span></li>
+<li><b>Página 6 (página em quadros) — a protótipo livre.</b> Amanda encontra a mulher-aranha do beco presa e sofrendo com o veneno roxo; em vez de atacar, liberta ela. <span class="say">“Você também foi vítima dela.”</span> A protótipo foge — mas olha pra trás, em dúvida.</li>
+<li><b>Página 7 (página em quadros) — a torre.</b> Valentina recua para a torre destruída da VORTEX, onde os casulos dormem. <span class="say">Valentina: “Venha, pequena aranha. Termine o que a aranha começou.”</span></li>
+<li><b>Página 8 (página em quadros) — a véspera.</b> Amanda se despede das amigas sem contar o segredo, veste o traje e olha a lua vermelha: <span class="say">“Amanhã eu volto. Eu prometo.”</span> <span class="narr">“Ela não sabia se era verdade.”</span></li>
+</ol>
+</article>
+
+<article class="act vil">
+<h3>CAPÍTULO 5: <span>A GUERRA DAS ARANHAS — FINAL</span></h3>
+<div class="where">A torre da VORTEX — o suspense final da Temporada 1</div>
+<ol>
+<li><b>Página 1 (desenhada) —</b> <span class="narr">“Capítulo 5: A Guerra das Aranhas.”</span> Amanda pousa no telhado diante de dezenas de casulos negros com olhos roxos brilhando dentro. Valentina surge entre as teias negras: <span class="say">“Você veio, pequena aranha.”</span></li>
+<li>Amanda em posição de luta, teias vermelhas prontas: <span class="say">“Hoje isso acaba, Valentina!”</span> Os casulos começam a rachar ao redor. <span class="narr">“O exército acordou.”</span></li>
+<li><b>Página 2 (desenhada) — a batalha.</b> Os casulos racham ao redor da Amanda: <span class="narr">“O exército acordou.”</span> Ela luta contra várias mulheres-aranha ao mesmo tempo: <span class="say">“Podem vir todas!”</span> A protótipo que ela libertou hesita: <span class="say">“Você... me libertou.”</span> Nas sombras, Valentina levanta a garra roxa: <span class="say">“Só preciso de uma gota.”</span></li>
+<li><b>Página 3 (desenhada) — o suspense final.</b> Amanda luta contra várias mulheres-aranha ao mesmo tempo, cercada: <span class="say">“São muitas!”</span></li>
+<li>Valentina captura <b>uma gota do sangue da Amanda</b> na garra roxa, triunfante: <span class="say">“Só faltava uma gota.”</span> Agora ela tem a chave do exército.</li>
+<li><span class="narr">“Amanda caiu.”</span> Ferida e sem teia, ela despenca do telhado em direção à rua, a lua vermelha atrás.</li>
+<li><b>Quadro final:</b> uma mão desconhecida segura o pulso dela no ar. Na sombra, uma garota misteriosa com <b>um olho vermelho e um olho roxo</b> brilhando. <span class="say">“Você não está sozinha.”</span> <span class="narr">“CONTINUA NA TEMPORADA 2...”</span> Quem é ela? Irmã, clone, outra sobrevivente do Projeto ARACNE? O suspense fica para a Temporada 2.</li>
+</ol>
+</article>
+
+</div>
+</section>
+
+<section class="chapter panel" id="panel-cap1">
+<div class="chapHead"><small>Temporada 1 — O Despertar da Aranha</small><br><span class="chapTag">CAPÍTULO 1: AMANDA FALCONE</span></div>
+<div class="pageLabel">Página 1 de 8</div>
+<figure class="page"><img src="__SG1__" alt="Página do Capítulo 1: Amanda Falcone em Nova Aurora, o Festival de Tecnologia e Música, a explosão da VORTEX BIOTECH, a aranha do Projeto ARACNE mordendo o braço dela e o veneno mudando o corpo dela" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 2 de 8 — cenas novas</div>
+<figure class="page"><img src="__SG8__" alt="Página 2 do Capítulo 1: Amanda fugindo da explosão pelo beco, chegando em casa com febre e veias vermelhas, sonhando dentro de uma teia vermelha gigante e desabando na cama sob a lua vermelha" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 3 de 8 — a vilã ganha os poderes</div>
+<figure class="page"><img src="__SG9__" alt="Página 3 do Capítulo 1, a vilã ganha os poderes: Valentina Voss no laboratório da VORTEX diante da aranha do Projeto ARACNE, a explosão liberando a onda genética roxa sobre ela, as veias roxas e os olhos roxos surgindo e o nascimento da Black Widow entre teias negras" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 4 de 8 — flashback: o Projeto ARACNE explicado</div>
+<figure class="page"><img src="__SG10__" alt="Página 4 do Capítulo 1, flashback explicativo: Valentina apresentando a aranha do Projeto ARACNE aos executivos da VORTEX, close na aranha geneticamente modificada que era uma arma viva, Amanda rindo com os amigos no festival antes da mordida e o núcleo instável explodindo no laboratório" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 5 de 8 — a Amanda antes de tudo</div>
+<figure class="page"><img src="__SG11__" alt="Página 5 do Capítulo 1: Amanda rindo com as amigas no festival, sonhando olhando Nova Aurora sob a lua vermelha, sorrindo no celular sem poderes e caminhando em direção à VORTEX BIOTECH sem saber o que vinha" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 6 de 8 — o alerta ignorado</div>
+<figure class="page"><img src="__SG12__" alt="Página 6 do Capítulo 1: cientista avisando Valentina que o núcleo está instável, Valentina mandando continuar o teste diante da aranha gigante, executivos pressionando pelo Projeto ARACNE e o close dela escolhendo o poder com olhos roxos" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 7 de 8 — minutos antes da explosão</div>
+<figure class="hpage" role="img" aria-label="Página 7 do Capítulo 1: Amanda e as amigas tirando foto no festival, os alarmes começando no laboratório da VORTEX, Valentina trancando a câmara da aranha sozinha e a aranha do Projeto ARACNE atrás do vidro">
+<div class="hpanel q1" style="background-image:url(__SG11__)"><span class="narrbox">Minutos antes da explosão</span><span class="capbox">Foto! Todo mundo junto — <b>essa noite vai ficar pra história.</b></span></div>
+<div class="hpanel q1" style="background-image:url(__SG12__)"><span class="bubble">O núcleo não vai aguentar!</span><span class="capbox">Dentro da VORTEX, <b>os alarmes começaram.</b></span></div>
+<div class="hpanel q1" style="background-image:url(__SG9__)"><span class="bubble">Ninguém toca no meu projeto.</span><span class="capbox">Valentina trancou a câmara da aranha. <b>Sozinha.</b></span></div>
+<div class="hpanel q2" style="background-image:url(__SG10__)"><span class="narrbox">Projeto ARACNE</span><span class="capbox">Atrás do vidro, a aranha já tinha <b>escolhido o caminho.</b></span></div>
+</figure>
+<div class="pageLabel">Página 8 de 8 — a onda atinge as duas</div>
+<figure class="page"><img src="__SG13__" alt="Página 8 do Capítulo 1: a explosão da VORTEX liberando a onda genética roxa sobre o festival, Amanda no chão com as veias vermelhas brilhando e os olhos vermelhos, Valentina atingida pela onda no laboratório com veias roxas e teias negras, e as duas silhuetas diante da lua vermelha — duas garotas, uma aranha, um destino" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="next"><button data-goto="roteiro">← Roteiro</button><button data-goto="cap2">Capítulo 2 →</button></div>
+</section>
+
+<section class="chapter panel" id="panel-cap2">
+<div class="chapHead"><small>Temporada 1 — O Despertar da Aranha</small><br><span class="chapTag">CAPÍTULO 2: ALGO ESTÁ ERRADO</span></div>
+<div class="pageLabel">Página 1 de 8</div>
+<figure class="page"><img src="__SG2__" alt="Página do Capítulo 2: Amanda acordando com a mão grudando, olhos vermelhos no espelho, escalando paredes, teias saindo dos pulsos, o bandido armado, o desvio do tiro, o bandido preso na teia e o nascimento de Spider Girls" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 2 de 8 — cenas novas</div>
+<figure class="page"><img src="__SG14__" alt="Página 2 do Capítulo 2: Amanda entrando pela janela sem ninguém ver, esmagando um copo com a superforça, ouvindo a cidade inteira no telhado e puxando o capuz preto sob a lua vermelha" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 3 de 8 — a caçada começa</div>
+<figure class="page"><img src="__SG15__" alt="Página 3 do Capítulo 2: Amanda aprendendo a controlar os poderes equilibrada numa teia vermelha, Valentina aprendendo a usar os dela levantando destroços com teias negras, a vilã vendo a Amanda nas câmeras e o começo da caçada no telhado" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 4 de 8 — testando os limites</div>
+<figure class="page"><img src="__SG16__" alt="Página 4 do Capítulo 2: Amanda levantando um contêiner de metal, o sentido aranha avisando antes dos destroços, salvando uma criança com rede de teia vermelha e olhando as veias brilhando preocupada com o controle" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 5 de 8 — o traje da Black Widow</div>
+<figure class="page"><img src="__SG7__" alt="Página 5 do Capítulo 2: Valentina testando as garras de veneno roxo, vestindo o traje preto e roxo da Black Widow no espelho, achando o DNA e a foto da Amanda na tela e sorrindo nas sombras com a caçada começando" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 6 de 8 — as amigas desconfiam</div>
+<figure class="hpage" role="img" aria-label="Página 6 do Capítulo 2: Amanda sumindo das conversas no celular, a amiga perguntando se ela esconde alguma coisa, os olhos vermelhos aparecendo por um segundo e a teia grudando no copo">
+<div class="hpanel q3" style="background-image:url(__SG11__)"><span class="narrbox">No dia seguinte</span><span class="capbox">Amanda sumia das conversas. <b>Chegava machucada. Distante.</b></span></div>
+<div class="hpanel q1" style="background-image:url(__SG11__)"><span class="bubble">Você tá escondendo alguma coisa...</span><span class="capbox">As amigas perceberam. <b>Claro que perceberam.</b></span></div>
+<div class="hpanel q2" style="background-image:url(__SG14__)"><span class="capbox">Por um segundo, os olhos dela <b>ficaram vermelhos.</b></span></div>
+<div class="hpanel q1" style="background-image:url(__SG14__)"><span class="bubble">Foi só... reflexo da luz!</span><span class="capbox">Ela sorriu e disfarçou. Mas a teia <b>grudou no copo.</b></span></div>
+</figure>
+<div class="pageLabel">Página 7 de 8 — a visita</div>
+<figure class="hpage" role="img" aria-label="Página 7 do Capítulo 2: Amanda voltando para casa, uma teia negra na janela do quarto, uma aranha roxa desenhada na teia e Amanda percebendo que a Black Widow sabe onde ela mora">
+<div class="hpanel q1" style="background-image:url(__SG14__)"><span class="narrbox">Naquela noite</span><span class="capbox">Amanda voltou pra casa achando que <b>ninguém tinha seguido ela.</b></span></div>
+<div class="hpanel q4" style="background-image:url(__SG4__)"><span class="capbox">Na janela do quarto: <b>uma teia negra.</b> Que não era dela.</span></div>
+<div class="hpanel q2" style="background-image:url(__SG17__)"><span class="capbox">No meio da teia, uma aranha roxa. <b>Um recado.</b></span></div>
+<div class="hpanel q4" style="background-image:url(__SG15__)"><span class="bubble">Ela sabe onde eu moro.</span><span class="capbox">O sentido aranha gritou. <b>A caçada tinha endereço.</b></span></div>
+</figure>
+<div class="pageLabel">Página 8 de 8 — sem volta</div>
+<figure class="hpage" role="img" aria-label="Página 8 do Capítulo 2: Amanda destruindo a teia negra com a teia vermelha, treinando sozinha no telhado, puxando o capuz sob a lua vermelha e decidindo parar de fugir">
+<div class="hpanel q3" style="background-image:url(__SG18__)"><span class="capbox">Amanda destruiu a teia negra <b>com a própria teia vermelha.</b></span></div>
+<div class="hpanel q1" style="background-image:url(__SG16__)"><span class="bubble">Mais rápido. Mais forte.</span><span class="capbox">Treino toda noite. <b>Sem plateia, sem desculpa.</b></span></div>
+<div class="hpanel q4" style="background-image:url(__SG14__)"><span class="narrbox">Sem volta</span><span class="capbox">O medo continuava lá. <b>Mas não mandava mais nela.</b></span></div>
+<div class="hpanel q4" style="background-image:url(__SG3__)"><span class="bubble">Se ela quer me caçar... vai me encontrar pronta.</span></div>
+</figure>
+<div class="next"><button data-goto="cap1">← Capítulo 1</button><button data-goto="cap3">Capítulo 3 →</button></div>
+</section>
+
+<section class="chapter panel" id="panel-cap3">
+<div class="chapHead"><small>Temporada 1 — O Despertar da Aranha</small><br><span class="chapTag">CAPÍTULO 3: O PRIMEIRO SALTO</span></div>
+<div class="pageLabel">Página 1 de 8</div>
+<figure class="page"><img src="__SG3__" alt="Página do Capítulo 3: Amanda no topo do prédio, o primeiro salto entre prédios, girando no ar, salvando uma mulher do carro desgovernado, a multidão filmando, costurando o traje e se apresentando como Spider Girls" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 2 de 8 — cenas novas</div>
+<figure class="page"><img src="__SG19__" alt="Página 2 do Capítulo 3: Nova Aurora falando da garota aranha no telão, Amanda lendo o celular no telhado, saltando com a teia vermelha e dois ladrões pendurados numa teia gigante no poste" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 3 de 8 — a armadilha</div>
+<figure class="page"><img src="__SG20__" alt="Página 3 do Capítulo 3: Amanda segurando um letreiro caindo com as teias e salvando mãe e filha, a multidão aplaudindo a heroína, Valentina assistindo do laboratório secreto e a armadilha da Black Widow pronta no mapa da cidade" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 4 de 8 — o incêndio</div>
+<figure class="page"><img src="__SG21__" alt="Página 4 do Capítulo 3: Amanda balançando na teia vermelha para um prédio em chamas, tirando uma senhora da fumaça, a multidão e os bombeiros aplaudindo e ela voando sobre Nova Aurora, heroína para uns e mistério para outros" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 5 de 8 — o primeiro teste da Black Widow</div>
+<figure class="page"><img src="__SG18__" alt="Página 5 do Capítulo 3: o sentido aranha da Amanda disparando diante de olhos roxos na sombra, a mulher-aranha protótipo atacando com teias negras, Amanda bloqueando com escudo de teia vermelha e a protótipo fugindo pela parede do beco" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 6 de 8 — a cidade dividida</div>
+<figure class="hpage" role="img" aria-label="Página 6 do Capítulo 3: a TV debatendo se a garota aranha é heroína ou monstro, a multidão filmando com celulares, Amanda sozinha no telhado e salvando pessoas mesmo com a cidade com medo dela">
+<div class="hpanel q1" style="background-image:url(__SG19__)"><span class="narrbox">Heroína ou monstro?</span><span class="capbox">A TV debatia. As redes julgavam. <b>Nova Aurora estava dividida.</b></span></div>
+<div class="hpanel q2" style="background-image:url(__SG19__)"><span class="bubble">Quem é a garota aranha?!</span><span class="capbox">A polícia queria um nome. <b>Um rosto. Uma resposta.</b></span></div>
+<div class="hpanel q3" style="background-image:url(__SG20__)"><span class="bubble">Eu salvo eles... e eles têm medo de mim.</span></div>
+<div class="hpanel q4" style="background-image:url(__SG21__)"><span class="capbox">Mesmo assim, quando a cidade chamava... <b>ela ia.</b></span></div>
+</figure>
+<div class="pageLabel">Página 7 de 8 — a ponte</div>
+<figure class="page"><img src="__SG22__" alt="Página 7 do Capítulo 3: um ônibus sem freio na ponte de Nova Aurora, Spider Girls chegando balançando na teia vermelha, segurando o ônibus com dezenas de teias presas nos pilares e a multidão aplaudindo e filmando sob a lua vermelha" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 8 de 8 — o convite</div>
+<figure class="hpage" role="img" aria-label="Página 8 do Capítulo 3: uma teia negra gigante entre dois prédios formando uma aranha roxa, o recado da Black Widow mandando Amanda vir sozinha, Amanda lendo e apertando o capuz decidida para a guerra">
+<div class="hpanel q4" style="background-image:url(__SG20__)"><span class="narrbox">Na noite seguinte</span><span class="capbox">Uma teia negra gigante entre dois prédios. <b>Uma aranha roxa desenhada nela.</b></span></div>
+<div class="hpanel q4" style="background-image:url(__SG7__)"><span class="bubble">Venha sozinha. — B.W.</span><span class="capbox">Black Widow. <b>Sem esconderijo dessa vez.</b></span></div>
+<div class="hpanel q1" style="background-image:url(__SG18__)"><span class="capbox">Amanda leu o recado duas vezes. <b>O coração acelerou.</b></span></div>
+<div class="hpanel q4" style="background-image:url(__SG3__)"><span class="bubble">Então é guerra.</span><span class="capbox">Ela apertou o capuz. <b>E foi.</b></span></div>
+</figure>
+<div class="next"><button data-goto="cap2">← Capítulo 2</button><button data-goto="cap4">Capítulo 4 →</button></div>
+</section>
+
+<section class="chapter panel" id="panel-cap4">
+<div class="chapHead"><small>Temporada 1 — O Despertar da Aranha</small><br><span class="chapTag">CAPÍTULO 4: BLACK WIDOW</span></div>
+<div class="pageLabel">Página 1 de 8</div>
+<figure class="page"><img src="__SG4__" alt="Página do Capítulo 4: Black Widow surgindo das sombras, Valentina Voss revelando que criou o Projeto ARACNE e quer o sangue da Amanda, a luta de teias vermelhas contra teias negras e a fuga da vilã" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 2 de 8 — cenas novas</div>
+<figure class="page"><img src="__SG23__" alt="Página 2 do Capítulo 4, epílogo: Amanda sozinha no telhado após a luta, Valentina no laboratório secreto diante do tubo com a aranha vermelha, Amanda costurando o traje e o quadro final diante da lua vermelha gigante" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 3 de 8 — o exército de aranhas</div>
+<figure class="page"><img src="__SG24__" alt="Página 3 do Capítulo 4, fase dois: Valentina injetando veneno roxo nos casulos de teia negra, o exército de mulheres-aranha de olhos roxos despertando, Amanda sentindo o perigo da tempestade roxa sobre a VORTEX e o quadro final com a teia vermelha diante do exército da Black Widow" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 4 de 8 — o plano da Black Widow explicado</div>
+<figure class="page"><img src="__SG17__" alt="Página 4 do Capítulo 4, o plano explicado: Valentina diante da tela com a foto e o DNA da Amanda dizendo que o sangue dela completa o exército, dezenas de mulheres-aranha dormindo nos casulos, Amanda treinando sozinha no telhado e o confronto final com a guerra das aranhas e a Temporada 2 vindo aí" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 5 de 8 — a luta no metrô</div>
+<figure class="page"><img src="__SG25__" alt="Página 5 do Capítulo 4: Black Widow surgindo dentro do vagão do metrô com teias negras selando as portas, Amanda protegendo os passageiros com escudo de teia vermelha, a luta de teias dentro do trem e os passageiros escapando enquanto a vilã recua nas sombras roxas" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 6 de 8 — a protótipo livre</div>
+<figure class="hpage" role="img" aria-label="Página 6 do Capítulo 4: Amanda encontrando a mulher-aranha protótipo presa e sofrendo com o veneno roxo, libertando ela em vez de atacar e a protótipo fugindo mas olhando para trás em dúvida">
+<div class="hpanel q2" style="background-image:url(__SG18__)"><span class="narrbox">No beco, de novo</span><span class="capbox">A protótipo estava presa na própria teia. <b>Sofrendo com o veneno roxo.</b></span></div>
+<div class="hpanel q3" style="background-image:url(__SG18__)"><span class="capbox">Amanda podia atacar. <b>Em vez disso, libertou ela.</b></span></div>
+<div class="hpanel q1" style="background-image:url(__SG18__)"><span class="bubble">Você também foi vítima dela.</span></div>
+<div class="hpanel q4" style="background-image:url(__SG18__)"><span class="capbox">A protótipo fugiu pela parede... <b>mas olhou pra trás.</b> Em dúvida.</span></div>
+</figure>
+<div class="pageLabel">Página 7 de 8 — a torre</div>
+<figure class="hpage" role="img" aria-label="Página 7 do Capítulo 4: Valentina recuando para a torre destruída da VORTEX, os casulos do exército dormindo, o convite da Black Widow e Amanda olhando a torre de longe sob a lua vermelha">
+<div class="hpanel q3" style="background-image:url(__SG24__)"><span class="narrbox">Torre da VORTEX</span><span class="capbox">Valentina recuou pra onde tudo começou: <b>a torre destruída.</b></span></div>
+<div class="hpanel q4" style="background-image:url(__SG5__)"><span class="capbox">Lá dentro, dezenas de casulos dormiam. <b>Esperando uma gota.</b></span></div>
+<div class="hpanel q2" style="background-image:url(__SG6__)"><span class="bubble">Venha, pequena aranha. Termine o que a aranha começou.</span></div>
+<div class="hpanel q4" style="background-image:url(__SG23__)"><span class="capbox">De longe, Amanda olhou a torre. <b>Sabia que era armadilha. E ia mesmo assim.</b></span></div>
+</figure>
+<div class="pageLabel">Página 8 de 8 — a véspera</div>
+<figure class="hpage" role="img" aria-label="Página 8 do Capítulo 4: Amanda se despedindo das amigas sem contar o segredo, vestindo o traje em casa, prometendo voltar diante da lua vermelha e a torre da VORTEX ao longe no suspense">
+<div class="hpanel q1" style="background-image:url(__SG11__)"><span class="narrbox">A véspera</span><span class="capbox">Ela se despediu das amigas rindo. <b>Sem contar o segredo.</b></span></div>
+<div class="hpanel q3" style="background-image:url(__SG23__)"><span class="capbox">Em casa, vestiu o traje devagar. <b>Capuz. Teias. Coragem.</b></span></div>
+<div class="hpanel q4" style="background-image:url(__SG23__)"><span class="bubble">Amanhã eu volto. Eu prometo.</span></div>
+<div class="hpanel q3" style="background-image:url(__SG24__)"><span class="capbox">Ela não sabia se era verdade. <b>A guerra das aranhas ia começar.</b></span></div>
+</figure>
+<div class="next"><button data-goto="cap3">← Capítulo 3</button><button data-goto="cap5">Capítulo 5 — Final ★</button></div>
+</section>
+
+<section class="chapter panel" id="panel-cap5">
+<div class="chapHead"><small>Temporada 1 — O Despertar da Aranha • Final</small><br><span class="chapTag">CAPÍTULO 5: A GUERRA DAS ARANHAS</span></div>
+<p class="lead">O capítulo final da temporada. O exército acorda, Valentina consegue o que sempre quis — e alguém que ninguém conhece aparece no último quadro.</p>
+<div class="pageLabel">Página 1 de 3 — o exército acordou</div>
+<figure class="page"><img src="__SG5__" alt="Página 1 do Capítulo 5 final: Amanda pousando diante dos casulos negros de olhos roxos sob a lua vermelha, Valentina surgindo entre teias negras dizendo que a pequena aranha veio, Amanda pronta para lutar e os casulos rachando com o exército acordando" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 2 de 3 — a batalha</div>
+<figure class="page"><img src="__SG26__" alt="Página 2 do Capítulo 5: os casulos do exército rachando ao redor da Amanda no telhado da torre, Amanda lutando contra várias mulheres-aranha com teias vermelhas, a protótipo hesitando porque Amanda libertou ela e Valentina nas sombras levantando a garra roxa dizendo que só precisa de uma gota" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="pageLabel">Página 3 de 3 — o suspense final</div>
+<figure class="page"><img src="__SG6__" alt="Página 2 do Capítulo 5, suspense final: Amanda cercada lutando contra o exército de mulheres-aranha, Valentina capturando uma gota do sangue dela na garra roxa, Amanda caindo do telhado sob a lua vermelha e a mão de uma garota misteriosa de um olho vermelho e um roxo segurando ela, continua na Temporada 2" loading="lazy"></figure>
+<p class="zoomHint">Toque na página para ampliar e ler os balões</p>
+<div class="next"><button data-goto="cap4">← Capítulo 4</button><button data-goto="personagens">Personagens →</button></div>
+</section>
+
+<section class="panel" id="panel-personagens">
+<h2>QUEM É <span>QUEM</span></h2>
+<div class="cards">
+<article class="card">
+<img class="charImg" src="__SG3__" alt="Arte da Amanda Falcone, a Spider Girls, de capuz preto e vermelho" loading="lazy"><div class="role">A heroína</div><h3>AMANDA FALCONE</h3>
+<p>21 anos, uma garota comum de Nova Aurora. Na noite do Festival de Tecnologia e Música, a explosão da VORTEX BIOTECH soltou a aranha geneticamente modificada — e ela mordeu Amanda. Capuz preto e vermelho, olhos vermelhos quando o poder desperta e teias que brilham como neon.</p>
+<p class="quote">“Cuidado onde você pisa. Se a teia grudou, já era.”</p>
+</article>
+<article class="card vil">
+<img class="charImg" src="__SG4__" alt="Arte da Valentina Voss, a Black Widow, entre teias negras" loading="lazy"><div class="role">A vilã — Black Widow</div><h3>VALENTINA VOSS</h3>
+<p>Cientista-chefe da VORTEX BIOTECH e criadora do projeto ARACNE. Na mesma explosão que soltou a aranha, a onda genética do núcleo atingiu Valentina dentro do laboratório: veias roxas, olhos roxos, teias negras saindo dos dedos e veneno mais forte. Ela aprendeu a usar os poderes nas ruínas da VORTEX, caçou a Amanda pelas câmeras, preparou a armadilha e agora desperta um exército de mulheres-aranha. Nenhuma piedade. Ela quer o sangue da Amanda para criar um exército.</p>
+<p class="quote">“Você pode se esconder atrás dessa máscara… mas nunca vai escapar de mim.”</p>
+</article>
+<article class="card">
+<img class="charImg" src="__SG10__" alt="Arte do Projeto ARACNE dentro da VORTEX BIOTECH" loading="lazy"><div class="role">A empresa</div><h3>VORTEX BIOTECH</h3>
+<p>Fingia pesquisar cura e aprimoramento humano. Na verdade, o projeto ARACNE era um programa de armas humanas. Amanda e Valentina são as duas únicas sobreviventes. Uma virou heroína. A outra virou a caça.</p>
+<p class="quote">PROJETO ARACNE — FASE 2</p>
+</article>
+</div>
+<div class="cards" style="margin-top:14px">
+<article class="card vil">
+<img class="charImg" src="__SG6__" alt="Arte da garota misteriosa de um olho vermelho e um roxo" loading="lazy"><div class="role">Suspense — Capítulo 5</div><h3>A GAROTA DE DOIS OLHOS</h3>
+<p>No último quadro da Temporada 1, quando Amanda cai do telhado, uma mão desconhecida segura o pulso dela. Na sombra, só aparecem dois olhos brilhando: um vermelho, como os da Amanda, e um roxo, como os da Valentina. Irmã? Clone? Outra sobrevivente do Projeto ARACNE?</p>
+<p class="quote">“Você não está sozinha.”</p>
+</article>
+</div>
+<div class="powers">
+<div class="power"><b>Superforça</b><span>Força que ela não tinha — o corpo reage sozinho, mesmo antes dela entender.</span></div>
+<div class="power"><b>Agilidade extrema</b><span>Gira no ar, muda de direção no meio do salto e desvia antes do perigo chegar.</span></div>
+<div class="power"><b>Sentido aranha</b><span>Percebe o perigo antes de acontecer: passos, armas, intenção de ataque.</span></div>
+<div class="power"><b>Escalada</b><span>Sobe paredes e desce prédio de cabeça para baixo.</span></div>
+<div class="power"><b>Teias orgânicas</b><span>Teias vermelhas dos próprios pulsos, fortes como aço: prendem pessoas e puxam ela entre os prédios.</span></div>
+<div class="power"><b>Instinto predador</b><span>Quanto mais usa o poder, mais o veneno altera o corpo. Se perder o controle, vira a arma que tentaram criar.</span></div>
+</div>
+<section class="final">
+<div class="continua">CONTINUA…</div>
+<p class="sub">Valentina tem uma gota do sangue. O exército acordou. E uma garota de dois olhos segurou a Amanda no ar. Quem é ela?</p>
+<div class="btns"><button class="btn" data-goto="roteiro">↺ Ler de novo</button></div>
+<div class="credits">
+<div class="brand">KRAZION</div>
+Spider Girls — Temporada 1: O Despertar da Aranha<br>
+Amanda Falcone × Valentina Voss, a Black Widow<br>
+História em quadrinhos • Nova Aurora • Projeto ARACNE
+</div>
+</section>
+</section>
+
+<section class="panel" id="panel-informacoes">
+<h2>INFORMA<span>ÇÕES</span></h2>
+<p class="lead">Quem desenvolveu <b>Spider Girls</b>, onde ouvir a música oficial e o que vem por aí no universo da Amanda Falcone.</p>
+
+<!-- BANNER YOUTUBE: quando o vídeo estiver pronto, trocar o href="#" abaixo pelo link do vídeo e tirar o onclick -->
+<a class="ytBanner" href="#" onclick="return false" aria-label="Spider Girls no YouTube — vídeo em breve">
+<img src="__SG0__" alt="Banner oficial de Spider Girls: Amanda Falcone de capuz preto e vermelho sobre Nova Aurora sob a lua vermelha, com o logo KRAZION" loading="lazy">
+<span class="ytShade">
+<span class="ytPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg></span>
+<span class="ytTitle">SPIDER GIRLS NO <span>YOUTUBE</span></span>
+<span class="badgeSoon">Vídeo em breve — toque aqui quando sair</span>
+</span>
+</a>
+
+<h2>QUEM <span>DESENVOLVEU</span></h2>
+<div class="creditGrid">
+<article class="credit">
+<div class="role">Desenvolvimento</div>
+<div class="who">KRAZION <span>STUDIO</span></div>
+<p>Criação e desenvolvimento de Spider Girls — a história, o universo de Nova Aurora e este site oficial.</p>
+</article>
+<article class="credit">
+<div class="role">Artes e estrutura</div>
+<div class="who">KRAZION <span>STUDIO</span></div>
+<p>As artes dos personagens, as páginas da HQ e toda a estrutura visual da Temporada 1.</p>
+</article>
+<article class="credit">
+<div class="role">Música</div>
+<div class="who">KRAZION<span>.DJ</span></div>
+<p>A trilha e as músicas oficiais de Spider Girls, feitas para o clima de Nova Aurora.</p>
+</article>
+</div>
+
+<div class="spotBox">
+<svg class="spotLogo" viewBox="0 0 100 100" role="img" aria-label="Logo do Spotify">
+<circle cx="50" cy="50" r="48" fill="#1DB954"/>
+<g fill="none" stroke="#0b0b0b" stroke-linecap="round">
+<path d="M24 40c16-6 36-5 52 4" stroke-width="8"/>
+<path d="M27 55c14-5 30-4 44 3" stroke-width="7"/>
+<path d="M31 69c11-4 24-3 35 3" stroke-width="6"/>
+</g>
+</svg>
+<div class="who">MÚSICA NO <span>SPOTIFY</span></div>
+<p>Ouça agora uma <b>prévia de 1 minuto</b> da música oficial de <b>Spider Girls</b>, de <b>KRAZION.DJ</b>. A faixa completa entra aqui para você ouvir direto no Spotify assim que sair.</p>
+<div class="preview">
+<div class="previewTop">
+<img class="previewCover" src="__SG0__" alt="" loading="lazy">
+<div class="previewMeta"><b>SPIDER GIRL</b><span>KRAZION.DJ • Prévia de 1 minuto</span></div>
+<button class="playBtn" id="previewBtn" type="button" aria-label="Escutar a prévia de 1 minuto de Spider Girl" aria-pressed="false">
+<svg class="icoPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5C7.9 3.2 7 3.7 7 4.5z"/></svg>
+<svg class="icoPause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+</button>
+</div>
+<div class="previewBar">
+<span class="previewTime" id="previewNow">0:00</span>
+<input type="range" id="previewSeek" min="0" max="60" step="0.1" value="0" aria-label="Progresso da prévia">
+<span class="previewTime">1:00</span>
+</div>
+<audio id="previewAudio" preload="metadata" src="__SG27__"></audio>
+</div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<span class="badgeSoon">Música completa em breve no Spotify</span>
+</div>
+
+<div class="gameTeaser">
+<img src="__SG0__" alt="" loading="lazy">
+<div class="gameTxt">
+<div class="soon">Em breve</div>
+<div class="gname">SPIDER GIRLS <span>GAME</span></div>
+<div class="gyear">2028</div>
+</div>
+</div>
+
+<section class="final">
+<div class="credits">
+<div class="brand">KRAZION STUDIO</div>
+Spider Girls — Site Oficial<br>
+Desenvolvimento, artes e estrutura: KRAZION STUDIO • Música: KRAZION.DJ
+</div>
+</section>
+</section>
+</div>
+
+<div id="lightbox" role="dialog" aria-label="Página ampliada"><button id="closeLb" aria-label="Fechar">✕</button><img id="lbImg" alt=""></div>
+<script src="assets/dados-01.js"></script>
+<script src="assets/dados-02.js"></script>
+<script src="assets/dados-03.js"></script>
+<script src="assets/dados-04.js"></script>
+<script>
+(function(){var A=window.__SG||{};
+document.querySelectorAll('[src^="__SG"]').forEach(function(el){var m=el.getAttribute('src').match(/^__SG(\d+)__$/);if(m&&A[m[1]])el.setAttribute('src',A[m[1]]);});
+document.querySelectorAll('[style*="__SG"]').forEach(function(el){el.setAttribute('style',el.getAttribute('style').replace(/__SG(\d+)__/g,function(_,n){return A[n]||_;}));});
+})();
+</script>
+<script>
+var bar=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+function showTab(name){
+ document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+name)});
+ document.querySelectorAll('nav button[data-tab]').forEach(function(b){var on=b.getAttribute('data-tab')===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button[data-tab]').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
+document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-goto'))})});
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+document.querySelectorAll('.page img,.galItem img,.charImg').forEach(function(img){
+ img.addEventListener('click',function(){lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.remove('zoom');lb.classList.add('open');lb.scrollTop=0});
+});
+lbImg.addEventListener('click',function(){lb.classList.toggle('zoom')});
+function closeLb(){lb.classList.remove('open');lb.classList.remove('zoom');lbImg.src=''}
+document.getElementById('closeLb').addEventListener('click',closeLb);
+addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+// Prévia da música: 1 minuto de SPIDER GIRL (KRAZION.DJ)
+(function(){
+ var audio=document.getElementById('previewAudio'),btn=document.getElementById('previewBtn'),
+ seek=document.getElementById('previewSeek'),now=document.getElementById('previewNow'),
+ box=btn.closest('.spotBox');
+ function fmt(s){s=Math.max(0,Math.min(60,Math.floor(s||0)));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+ function paint(){
+  var t=audio.currentTime||0;
+  now.textContent=fmt(t);
+  if(document.activeElement!==seek)seek.value=t;
+  seek.style.setProperty('--p',(t/60*100)+'%');
+ }
+ function setPlaying(on){
+  btn.classList.toggle('playing',on);
+  box.classList.toggle('playing',on);
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.setAttribute('aria-label',on?'Pausar a prévia de Spider Girl':'Escutar a prévia de 1 minuto de Spider Girl');
+ }
+ btn.addEventListener('click',function(){
+  if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){setPlaying(false)})}
+  else audio.pause();
+ });
+ audio.addEventListener('play',function(){setPlaying(true)});
+ audio.addEventListener('pause',function(){setPlaying(false)});
+ audio.addEventListener('timeupdate',paint);
+ audio.addEventListener('ended',function(){audio.currentTime=0;setPlaying(false);paint()});
+ seek.addEventListener('input',function(){audio.currentTime=parseFloat(seek.value)||0;paint()});
+ document.querySelectorAll('[data-play]').forEach(function(b){b.addEventListener('click',function(){if(audio.paused)btn.click()})});
+ document.querySelectorAll('nav button[data-tab],[data-goto]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var dest=b.getAttribute('data-tab')||b.getAttribute('data-goto');
+   if(dest!=='informacoes'&&!audio.paused)audio.pause();
+  });
+ });
+ paint();
+})();
+// Partículas de teia: pontos vermelhos e roxos flutuando, ligados por fios
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var cv=document.getElementById('particles'),cx=cv.getContext('2d'),W,H,pts=[],raf=null;
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+ function make(){var n=Math.min(46,Math.max(22,Math.round(W*H/26000)));pts=[];
+  for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.1,
+   vx:(Math.random()-.5)*.28,vy:-(.12+Math.random()*.35),c:Math.random()<.68?'255,40,70':'190,130,255',
+   a:.25+Math.random()*.55,ph:Math.random()*6.28});}
+ function step(t){cx.clearRect(0,0,W,H);
+  for(var i=0;i<pts.length;i++){var p=pts[i];
+   p.x+=p.vx+Math.sin(t/1600+p.ph)*.12;p.y+=p.vy;
+   if(p.y<-6){p.y=H+6;p.x=Math.random()*W} if(p.x<-6)p.x=W+6; if(p.x>W+6)p.x=-6;
+   var tw=.65+.35*Math.sin(t/700+p.ph);
+   cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.29);
+   cx.fillStyle='rgba('+p.c+','+(p.a*tw)+')';cx.fill();
+   for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+    if(d<12100){cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);
+     cx.strokeStyle='rgba(255,90,120,'+(0.10*(1-d/12100))+')';cx.lineWidth=1;cx.stroke();}}}
+  raf=requestAnimationFrame(step);}
+ function start(){if(!raf)raf=requestAnimationFrame(step)}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=null}}
+ size();make();start();
+ addEventListener('resize',function(){size();make()});
+ document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+})();
+
+</script>
+</body>
+</html>
